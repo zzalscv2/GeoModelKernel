@@ -271,8 +271,8 @@ namespace tiny {
     }
 
     inline HepRotate3D(double a, 
-		       const Point3D<double> & p1,
-		       const Point3D<double> & p2) {
+		       const Vector3D & p1,
+		       const Vector3D & p2) {
       ::HepRotate3D tmp(a, p1, p2);
       const Rotation3D & m = tmp.rotation();
       double angle;
@@ -282,10 +282,10 @@ namespace tiny {
       ax=axis.x(); ay = axis.y(); az=axis.z();
     }
 
-    inline HepRotate3D(const Point3D<double> & fr1, 
-		       const Point3D<double> & fr2,
-		       const Point3D<double> & to1,
-		       const Point3D<double> & to2) {
+    inline HepRotate3D(const Vector3D & fr1, 
+		       const Vector3D & fr2,
+		       const Vector3D & to1,
+		       const Vector3D & to2) {
       ::HepRotate3D tmp(fr1, fr2, to1, to2);
       const Rotation3D & m = tmp.rotation();
       double angle;
@@ -354,7 +354,7 @@ namespace tiny {
     }
 
     inline HepReflect3D(const Normal3D<double> & normal,
-			const Point3D<double> & point) {
+			const Vector3D & point) {
       Normal3D<double> nNorm=normal;
       nNorm.setMag(1.0);
       double d = nNorm*point;
