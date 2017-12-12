@@ -3,7 +3,6 @@
 */
 
 #include "GeoModelKernel/GeoMaterial.h"
-#include "CLHEP/Units/PhysicalConstants.h"
 #include <stdexcept>
 #include <cmath>
 #include <numeric>
@@ -25,191 +24,191 @@
 const double
   GeoMaterial::s_ionizationPotential[93] = {
   0.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   19.2 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   41.8 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   40.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   63.7 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   76.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   78.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   82.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   95.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   115.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   137.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   149.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   156.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   166.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   173.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   173.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   180.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   174.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   188.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   190.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   191.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   216.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   233.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   245.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   257.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   272.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   286.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   297.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   311.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   322.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   330.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   334.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   350.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   347.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   348.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   343.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   352.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   363.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   366.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   379.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   393.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   417.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   424.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   428.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   441.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   449.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   470.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   470.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   469.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   488.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   488.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   487.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   485.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   491.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   482.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   488.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   491.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   501.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   523.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   535.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   546.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   560.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   574.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   580.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   591.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   614.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   628.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   650.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   658.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   674.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   684.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   694.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   705.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   718.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   727.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   736.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   746.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   757.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   790.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   790.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   800.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   810.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   823.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   823.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   830.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   825.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   794.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   827.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   826.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   841.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   847.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   878.0 *
-    CLHEP::eV,
+    GeoModelKernelUnits::eV,
   890.0 *
-  CLHEP::eV
+  GeoModelKernelUnits::eV
 };
 
 unsigned int GeoMaterial::s_lastID = 0;
@@ -286,10 +285,10 @@ void GeoMaterial::lock ()
   //                                            //     
   // For energy loss                            //     
   //                                            //     
-  const double C0 = 0.00307 * CLHEP::cm3 / CLHEP::gram;	//     
+  const double C0 = 0.00307 * GeoModelKernelUnits::cm3 / GeoModelKernelUnits::gram;	//     
   //                                            //     
   // For nuclear absorption length.             //     
-  const double lambda0 = 35 * CLHEP::gram / CLHEP::cm2;	//     
+  const double lambda0 = 35 * GeoModelKernelUnits::gram / GeoModelKernelUnits::cm2;	//     
   //                                            //     
   //--------------------------------------------//     
 
@@ -326,7 +325,7 @@ void GeoMaterial::lock ()
       double A = m_element[e]->getA ();	// Atomic mass.     
       double N = m_element[e]->getN ();	// Number of nucleons.     
       double dovera = m_density ? m_density / A : 0; // don't crash if both are 0
-      double n = m_fraction[e] * CLHEP::Avogadro * dovera;	// Number density.
+      double n = m_fraction[e] * GeoModelKernelUnits::Avogadro * dovera;	// Number density.
       int iZ = (int) (m_element[e]->getZ () + 0.5) - 1;	// Atomic number index     
 
       dEDxConstant += w * C0 * dovera * Z;
@@ -334,9 +333,9 @@ void GeoMaterial::lock ()
       // the `Ether' special `element' has Z set to 500.
       if (iZ >= 0 && iZ < (std::end(s_ionizationPotential)-std::begin(s_ionizationPotential)))
         dEDxI0 += w * s_ionizationPotential[iZ];
-      NILinv += n * pow (N, 2.0 / 3.0) * CLHEP::amu * inv_lambda0;
+      NILinv += n * pow (N, 2.0 / 3.0) * GeoModelKernelUnits::amu * inv_lambda0;
 
-      double nAtomsPerVolume = A ? CLHEP::Avogadro*m_density*m_fraction[e]/A : 0.;
+      double nAtomsPerVolume = A ? GeoModelKernelUnits::Avogadro*m_density*m_fraction[e]/A : 0.;
       radInv += (nAtomsPerVolume*m_element[e]->getRadTsai());
     }
   m_dedDxConst = dEDxConstant;

@@ -14,7 +14,7 @@
  */
 
 #include "GeoModelKernel/RCBase.h"
-#include "CLHEP/Units/PhysicalConstants.h"
+#include "GeoModelKernel/Units.h"
 #include <string>
 
 class GeoElement : public RCBase
@@ -72,7 +72,7 @@ inline int GeoElement::operator!=(const GeoElement &right) const
 
 inline double GeoElement::getN () const
 {
-  return m_a * (CLHEP::mole / CLHEP::gram);
+  return m_a * (GeoModelKernelUnits::mole / GeoModelKernelUnits::gram);
 }
 
 inline const std::string& GeoElement::getName () const
