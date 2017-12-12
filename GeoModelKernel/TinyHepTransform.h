@@ -8,7 +8,7 @@
 //                                                                         //
 // Tiny HepTransforms  Joe Boudreau September 2003                         //
 //                                                                         //
-// These are essentially alternate representations of HepGeom::Transform3D       //
+// These are essentially alternate representations of Transform3D       //
 // that are designed for memory optimization.                              //
 //                                                                         //
 // This header file includes the following classes:                        //
@@ -30,17 +30,17 @@
 // tiny::HepScale3YD                                                       //
 // tiny::HepScale3ZD                                                       //
 //                                                                         //
-// tiny::HepGeom::Transform3D                                                    //
+// tiny::Transform3D                                                    //
 // tiny::HepProperTransform3D                                              //
 //                                                                         //
 // The "Input classes" all contain constructors with the same signature    //
 // as their CLHEP counterparts.  However, they do not store more info      //
 // than what they need; for example, HepTranslateZ3D stores just one       //
-// floating point number. However it can cast itself to a HepGeom::Transform3D   //
-// and so can be used exactly as a regular HepGeom::Transform3D.  (Sometimes     //
+// floating point number. However it can cast itself to a Transform3D   //
+// and so can be used exactly as a regular Transform3D.  (Sometimes     //
 // you will need explicit casts in order to coax this behaviour).          //
 //                                                                         //
-// The "output classes" can be assigned the value of the HepGeom::Transform3D    //
+// The "output classes" can be assigned the value of the Transform3D    //
 // but store it in a memory-optimized way.  Six floats for a proper        //
 // transform and nine floats for a transform with scaling.  In case        //
 // an improper CLHEP Transform is assigned to a tiny transform, a run      //
@@ -49,7 +49,7 @@
 //-------------------------------------------------------------------------//
 
 #include "CLHEP/Geometry/Point3D.h"
-#include "CLHEP/Geometry/Transform3D.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 #include "CLHEP/Vector/ThreeVector.h"
 #include <iostream> 
 #include <stdexcept>
@@ -60,7 +60,7 @@ namespace tiny {
 
   public:
     
-    virtual operator ::HepGeom::Transform3D() const = 0;
+    virtual operator ::Transform3D() const = 0;
 
   };
 
@@ -69,7 +69,7 @@ namespace tiny {
 
   public:
 
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepReflectX3D();
     }
 
@@ -79,7 +79,7 @@ namespace tiny {
 
   public:
 
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepReflectY3D();
     }
 
@@ -89,7 +89,7 @@ namespace tiny {
 
   public:
 
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepReflectZ3D();
     }
 
@@ -102,7 +102,7 @@ namespace tiny {
     inline HepTranslateX3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepTranslateX3D(_a);
     }
 
@@ -119,7 +119,7 @@ namespace tiny {
     inline HepTranslateY3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepTranslateY3D(_a);
     }
 
@@ -136,7 +136,7 @@ namespace tiny {
     inline HepTranslateZ3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepTranslateZ3D(_a);
     }
 
@@ -153,7 +153,7 @@ namespace tiny {
     inline HepScaleX3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepScaleX3D(_a);
     }
 
@@ -170,7 +170,7 @@ namespace tiny {
     inline HepScaleY3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepScaleY3D(_a);
     }
 
@@ -187,7 +187,7 @@ namespace tiny {
     inline HepScaleZ3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepScaleZ3D(_a);
     }
 
@@ -205,7 +205,7 @@ namespace tiny {
       _a(a) {}
     
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepRotateX3D(_a);
     }
 
@@ -222,7 +222,7 @@ namespace tiny {
     inline HepRotateY3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepRotateY3D(_a);
     }
 
@@ -239,7 +239,7 @@ namespace tiny {
     inline HepRotateZ3D(double a):
       _a(a) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepRotateZ3D(_a);
     }
 
@@ -255,48 +255,48 @@ namespace tiny {
 
   public:
 
-    inline HepRotate3D(const CLHEP::HepRotation &m) {
+    inline HepRotate3D(const Rotation3D &m) {
       double angle;
-      CLHEP::Hep3Vector axis;
+      Vector3D axis;
       m.getAngleAxis(angle, axis);
       axis.setMag(angle);
       ax=axis.x(); ay = axis.y(); az=axis.z();
       
     }
 
-    inline HepRotate3D(double a, const HepGeom::Vector3D<double> & v) {
-      CLHEP::Hep3Vector axis=v;
+    inline HepRotate3D(double a, const Vector3D<double> & v) {
+      Vector3D axis=v;
       axis.setMag(a);
       ax=axis.x(); ay=axis.y(); az=axis.z();
     }
 
     inline HepRotate3D(double a, 
-		       const HepGeom::Point3D<double> & p1,
-		       const HepGeom::Point3D<double> & p2) {
+		       const Point3D<double> & p1,
+		       const Point3D<double> & p2) {
       ::HepRotate3D tmp(a, p1, p2);
-      const CLHEP::HepRotation & m = tmp.getRotation();
+      const Rotation3D & m = tmp.rotation();
       double angle;
-      CLHEP::Hep3Vector axis;
+      Vector3D axis;
       m.getAngleAxis(angle, axis);
       axis.setMag(angle);
       ax=axis.x(); ay = axis.y(); az=axis.z();
     }
 
-    inline HepRotate3D(const HepGeom::Point3D<double> & fr1, 
-		       const HepGeom::Point3D<double> & fr2,
-		       const HepGeom::Point3D<double> & to1,
-		       const HepGeom::Point3D<double> & to2) {
+    inline HepRotate3D(const Point3D<double> & fr1, 
+		       const Point3D<double> & fr2,
+		       const Point3D<double> & to1,
+		       const Point3D<double> & to2) {
       ::HepRotate3D tmp(fr1, fr2, to1, to2);
-      const CLHEP::HepRotation & m = tmp.getRotation();
+      const Rotation3D & m = tmp.rotation();
       double angle;
-      CLHEP::Hep3Vector axis;
+      Vector3D axis;
       m.getAngleAxis(angle, axis);
       axis.setMag(angle);
       ax=axis.x(); ay = axis.y(); az=axis.z();
     }
     
-    virtual operator ::HepGeom::Transform3D() const {
-      return ::HepRotate3D(sqrt(ax*ax+ay*ay+az*az), HepGeom::Vector3D<double> (ax,ay,az));
+    virtual operator ::Transform3D() const {
+      return ::HepRotate3D(sqrt(ax*ax+ay*ay+az*az), Vector3D<double> (ax,ay,az));
     }
 
   private:
@@ -308,13 +308,13 @@ namespace tiny {
   class HepTranslate3D: public Transform {
 
   public:
-    inline HepTranslate3D (const CLHEP::Hep3Vector & v):
+    inline HepTranslate3D (const Vector3D & v):
     ax(v.x()),ay(v.y()), az(v.z()){}
 
     inline HepTranslate3D (double dx, double dy, double dz):
       ax(dx),ay(dy),az(dz) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepTranslate3D(ax,ay,az);
     }
 
@@ -332,7 +332,7 @@ namespace tiny {
     inline HepScale3D (double sx, double sy, double sz):
       ax(sx),ay(sy),az(sz) {}
     
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       return ::HepScale3D(ax,ay,az);
     }
 
@@ -353,15 +353,15 @@ namespace tiny {
  
     }
 
-    inline HepReflect3D(const HepGeom::Normal3D<double> & normal,
-			const HepGeom::Point3D<double> & point) {
-      HepGeom::Normal3D<double> nNorm=normal;
+    inline HepReflect3D(const Normal3D<double> & normal,
+			const Point3D<double> & point) {
+      Normal3D<double> nNorm=normal;
       nNorm.setMag(1.0);
       double d = nNorm*point;
       nNorm.setMag(d);
     }
 
-    virtual operator ::HepGeom::Transform3D() const {
+    virtual operator ::Transform3D() const {
       double mag = sqrt(ax*ax+ay*ay+az*az);
       return ::HepReflect3D(ax/mag,ay/mag,az/mag ,mag);
     }
@@ -379,10 +379,10 @@ namespace tiny {
       tx(0),ty(0), tz(0), rx(0), ry(0), rz(0) {}
 
 
-    inline HepProperTransform3D(const ::HepGeom::Transform3D & source) {
-      HepGeom::Scale3D     scale;
-      HepGeom::Rotate3D    rotate;
-      HepGeom::Translate3D translate;
+    inline HepProperTransform3D(const ::Transform3D & source) {
+      Scale3D     scale;
+      Rotate3D    rotate;
+      Translate3D translate;
       
       source.getDecomposition(scale, rotate, translate);
       const double EPS=5E-5;
@@ -392,10 +392,10 @@ namespace tiny {
       }
       
       double angle;
-      CLHEP::HepRotation rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
+      Rotation3D rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
 						    rotate.yx(), rotate.yy(), rotate.yz(),
 						    rotate.zx(), rotate.zy(), rotate.zz()));
-      CLHEP::Hep3Vector axis;
+      Vector3D axis;
       rotation.getAngleAxis(angle, axis);
       axis.setMag(angle);
       rx=axis.x(); ry = axis.y(); rz=axis.z();      
@@ -406,10 +406,10 @@ namespace tiny {
 
     }
 
-    inline const HepProperTransform3D & operator = (const ::HepGeom::Transform3D & source) {
-      HepGeom::Scale3D     scale;
-      HepGeom::Rotate3D    rotate;
-      HepGeom::Translate3D translate;
+    inline const HepProperTransform3D & operator = (const ::Transform3D & source) {
+      Scale3D     scale;
+      Rotate3D    rotate;
+      Translate3D translate;
       
       source.getDecomposition(scale, rotate, translate);
       const double EPS=5E-5;
@@ -418,10 +418,10 @@ namespace tiny {
       }
       
       double angle;
-      CLHEP::HepRotation rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
+      Rotation3D rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
 						    rotate.yx(), rotate.yy(), rotate.yz(),
 						    rotate.zx(), rotate.zy(), rotate.zz()));
-      CLHEP::Hep3Vector axis;
+      Vector3D axis;
       rotation.getAngleAxis(angle, axis);
       axis.setMag(angle);
       rx=axis.x(); ry = axis.y(); rz=axis.z();      
@@ -432,9 +432,9 @@ namespace tiny {
       return *this;
     }
   
-    virtual operator ::HepGeom::Transform3D() const {
-      return ::HepGeom::Transform3D(CLHEP::CLHEP::HepRotation(CLHEP::Hep3Vector(rx,ry,rz),sqrt(rx*rx+ry*ry+rz*rz)),
-			      CLHEP::Hep3Vector(tx,ty,tz));
+    virtual operator ::Transform3D() const {
+      return ::Transform3D(CLHEP::Rotation3D(Vector3D(rx,ry,rz),sqrt(rx*rx+ry*ry+rz*rz)),
+			      Vector3D(tx,ty,tz));
     }
 
   private:
@@ -445,26 +445,26 @@ namespace tiny {
   };
 
 
-  class HepGeom::Transform3D: public Transform {
+  class Transform3D: public Transform {
 
   public:
     
-    inline HepGeom::Transform3D():
+    inline Transform3D():
       tx(0),ty(0), tz(0), rx(0), ry(0), rz(0), sx(0), sy(0), sz(0) {}
 
 
-    inline HepGeom::Transform3D(const ::HepGeom::Transform3D & source) {
-      HepGeom::Scale3D     scale;
-      HepGeom::Rotate3D    rotate;
-      HepGeom::Translate3D translate;
+    inline Transform3D(const ::Transform3D & source) {
+      Scale3D     scale;
+      Rotate3D    rotate;
+      Translate3D translate;
       
       source.getDecomposition(scale, rotate, translate);
       
       double angle;
-      CLHEP::HepRotation rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
+      Rotation3D rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
 						    rotate.yx(), rotate.yy(), rotate.yz(),
 						    rotate.zx(), rotate.zy(), rotate.zz()));
-      CLHEP::Hep3Vector axis;
+      Vector3D axis;
       rotation.getAngleAxis(angle, axis);
       axis.setMag(angle);
       rx=axis.x(); ry = axis.y(); rz=axis.z();      
@@ -479,18 +479,18 @@ namespace tiny {
 
     }
 
-    inline const HepGeom::Transform3D & operator = (const ::HepGeom::Transform3D & source) {
-      HepGeom::Scale3D     scale;
-      HepGeom::Rotate3D    rotate;
-      HepGeom::Translate3D translate;
+    inline const Transform3D & operator = (const ::Transform3D & source) {
+      Scale3D     scale;
+      Rotate3D    rotate;
+      Translate3D translate;
       
       source.getDecomposition(scale, rotate, translate);
       
       double angle;
-      CLHEP::HepRotation rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
+      Rotation3D rotation( HepRep3x3(rotate.xx(), rotate.xy(), rotate.xz(),
 						    rotate.yx(), rotate.yy(), rotate.yz(),
 						    rotate.zx(), rotate.zy(), rotate.zz()));
-      CLHEP::Hep3Vector axis;
+      Vector3D axis;
       rotation.getAngleAxis(angle, axis);
       axis.setMag(angle);
       rx=axis.x(); ry = axis.y(); rz=axis.z();      
@@ -506,9 +506,9 @@ namespace tiny {
       return *this;
     }
   
-    virtual operator ::HepGeom::Transform3D() const {
-      return ::HepGeom::Transform3D(CLHEP::CLHEP::HepRotation(CLHEP::Hep3Vector(rx,ry,rz),sqrt(rx*rx+ry*ry+rz*rz)),
-			      CLHEP::Hep3Vector(tx,ty,tz))*HepGeom::Scale3D(sx,sy,sz);
+    virtual operator ::Transform3D() const {
+      return ::Transform3D(CLHEP::Rotation3D(Vector3D(rx,ry,rz),sqrt(rx*rx+ry*ry+rz*rz)),
+			      Vector3D(tx,ty,tz))*Scale3D(sx,sy,sz);
     }
 
   private:

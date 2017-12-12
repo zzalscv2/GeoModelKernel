@@ -13,13 +13,13 @@ class GeoVAlignmentStore;
 class GeoAlignableTransform final : public GeoTransform
 {
  public:
-  GeoAlignableTransform(const HepGeom::Transform3D &transform);
+  GeoAlignableTransform(const Transform3D &transform);
 
   /// Gets the total transform, including the alignment correction
-  virtual HepGeom::Transform3D getTransform(const GeoVAlignmentStore* store=nullptr) const override;
+  virtual Transform3D getTransform(const GeoVAlignmentStore* store=nullptr) const override;
 
   /// Sets an alignment delta
-  void setDelta(const HepGeom::Transform3D& delta, GeoVAlignmentStore* store=nullptr);
+  void setDelta(const Transform3D& delta, GeoVAlignmentStore* store=nullptr);
 
   /// Clears the alignment delta
   // To Do: This method will become obsolete once we migrate LAr to the Alignment Store.
@@ -43,7 +43,7 @@ class GeoAlignableTransform final : public GeoTransform
   // Pointer to an alignment correction.  Until some
   // alignment correction is set, this pointer is nullptr and
   // the memory is unallocated.
-  HepGeom::Transform3D* m_delta;
+  Transform3D* m_delta;
 
   // A list of parents who use this alignable target.  They
   // must all be notified when the alignment changes!

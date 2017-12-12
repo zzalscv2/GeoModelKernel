@@ -6,7 +6,7 @@
 #define GEOMODELKERNEL_GEOVOLUMECURSOR_H
 
 #include "GeoModelKernel/GeoNodeAction.h"
-#include "CLHEP/Geometry/Transform3D.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <vector>
 
 class GeoVAlignmentStore;
@@ -30,10 +30,10 @@ class GeoVolumeCursor final : public GeoNodeAction
   PVConstLink getVolume () const;
 
   /// Returns the transformation to the volume.
-  HepGeom::Transform3D getTransform () const;
+  Transform3D getTransform () const;
   
   /// Returns the default ransformation to the volume.
-  HepGeom::Transform3D getDefTransform () const;
+  Transform3D getDefTransform () const;
 
   /// Returns the name of the volume.  From nametag or serial denominator.
   std::string getName () const;
@@ -74,8 +74,8 @@ class GeoVolumeCursor final : public GeoNodeAction
 
   PVConstLink                           m_parent;
   PVConstLink                           m_volume;
-  HepGeom::Transform3D                  m_transform;
-  HepGeom::Transform3D                  m_defTransform;
+  Transform3D                     m_transform;
+  Transform3D                     m_defTransform;
   
   unsigned int                          m_majorIndex;
   unsigned int                          m_minorIndex;

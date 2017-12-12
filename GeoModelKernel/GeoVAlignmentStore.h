@@ -27,14 +27,14 @@ class GeoVAlignmentStore
   GeoVAlignmentStore() {}
   virtual ~GeoVAlignmentStore() {}
   
-  virtual void setDelta(const GeoAlignableTransform*, const HepGeom::Transform3D&) = 0;
-  virtual const HepGeom::Transform3D* getDelta(const GeoAlignableTransform*) const = 0;
+  virtual void setDelta(const GeoAlignableTransform*, const Transform3D&) = 0;
+  virtual const Transform3D* getDelta(const GeoAlignableTransform*) const = 0;
 
-  virtual void setAbsPosition(const GeoVFullPhysVol*, const HepGeom::Transform3D&) = 0;
-  virtual const HepGeom::Transform3D* getAbsPosition(const GeoVFullPhysVol*) const = 0;
+  virtual void setAbsPosition(const GeoVFullPhysVol*, const Transform3D&) = 0;
+  virtual const Transform3D* getAbsPosition(const GeoVFullPhysVol*) const = 0;
 
-  virtual void setDefAbsPosition(const GeoVFullPhysVol*, const HepGeom::Transform3D&) = 0;
-  virtual const HepGeom::Transform3D* getDefAbsPosition(const GeoVFullPhysVol*) const = 0;
+  virtual void setDefAbsPosition(const GeoVFullPhysVol*, const Transform3D&) = 0;
+  virtual const Transform3D* getDefAbsPosition(const GeoVFullPhysVol*) const = 0;
 
 };
 

@@ -19,7 +19,7 @@ GeoVFullPhysVol::~GeoVFullPhysVol()
   delete m_id;
 }
 
-const HepGeom::Transform3D & GeoVFullPhysVol::getAbsoluteTransform(GeoVAlignmentStore* store) const
+const Transform3D & GeoVFullPhysVol::getAbsoluteTransform(GeoVAlignmentStore* store) const
 {
   //------------------------------------------------------------------------------------------------//     
   //                                                                                                //     
@@ -39,20 +39,20 @@ const HepGeom::Transform3D & GeoVFullPhysVol::getAbsoluteTransform(GeoVAlignment
     if(m_absPosInfo->getAbsTransform()) return *m_absPosInfo->getAbsTransform();
   }
   else {
-    const HepGeom::Transform3D* storedPos = store->getAbsPosition(this);
+    const Transform3D* storedPos = store->getAbsPosition(this);
     if(storedPos!=nullptr) return *storedPos;
   }
 
   // The cache is empty. Compute the absolute position from the top of the tree down to here, and cache it 
   PVConstLink child(this), parent(getParent());
-  HepGeom::Transform3D tProd;
+  Transform3D tProd;
 
   while (parent) {
 #ifdef HOSED
     int index = parent->indexOf (child);
-    HepGeom::Transform3D transform = parent->getXToChildVol(index,store);
+    Transform3D transform = parent->getXToChildVol(index,store);
 #else
-    HepGeom::Transform3D transform = child->getX(store);
+    Transform3D transform = child->getX(store);
 #endif
     tProd = transform * tProd;
     child = parent;
@@ -70,7 +70,7 @@ const HepGeom::Transform3D & GeoVFullPhysVol::getAbsoluteTransform(GeoVAlignment
   }
   else {
     store->setAbsPosition(this,tProd);
-    const HepGeom::Transform3D* storedPosition = store->getAbsPosition(this);
+    const Transform3D* storedPosition = store->getAbsPosition(this);
     return *storedPosition;
   }
 }
@@ -81,7 +81,7 @@ void GeoVFullPhysVol::clearPositionInfo() const
   m_absPosInfo = nullptr;
 }
 
-const HepGeom::Transform3D& GeoVFullPhysVol::getDefAbsoluteTransform(GeoVAlignmentStore* store) const
+const Transform3D& GeoVFullPhysVol::getDefAbsoluteTransform(GeoVAlignmentStore* store) const
 {
   //------------------------------------------------------------------------------------------------//     
   //                                                                                                //     
@@ -101,20 +101,20 @@ const HepGeom::Transform3D& GeoVFullPhysVol::getDefAbsoluteTransform(GeoVAlignme
     if(m_absPosInfo->getDefAbsTransform()) return *m_absPosInfo->getDefAbsTransform();
   }
   else {
-    const HepGeom::Transform3D* storedPos = store->getDefAbsPosition(this);
+    const Transform3D* storedPos = store->getDefAbsPosition(this);
     if(storedPos!=nullptr) return *storedPos;
   }
 
   // The cache is empty. Compute the absolute position from the top of the tree down to here, and cache it 
   PVConstLink child(this), parent(getParent());
-  HepGeom::Transform3D tProd;
+  Transform3D tProd;
 
   while (parent) {
 #ifdef HOSED
     int index = parent->indexOf (child);
-    HepGeom::Transform3D transform = parent->getDefXToChildVol(index,store);
+    Transform3D transform = parent->getDefXToChildVol(index,store);
 #else
-    HepGeom::Transform3D transform = child->getDefX(store);
+    Transform3D transform = child->getDefX(store);
 #endif
     tProd = transform * tProd;
     child = parent;
@@ -132,7 +132,7 @@ const HepGeom::Transform3D& GeoVFullPhysVol::getDefAbsoluteTransform(GeoVAlignme
   }
   else {
     store->setDefAbsPosition(this,tProd);
-    const HepGeom::Transform3D* storedPosition = store->getDefAbsPosition(this);
+    const Transform3D* storedPosition = store->getDefAbsPosition(this);
     return *storedPosition;
   }
 }

@@ -34,7 +34,7 @@ const GeoShapeIntersection & GeoShape::intersect (const GeoShape& shape) const
   return *intNode;
 }
 
-const GeoShapeShift & GeoShape::operator << (const HepGeom::Transform3D &shift) const
+const GeoShapeShift & GeoShape::operator << (const Transform3D &shift) const
 {
   GeoShapeShift *shiftNode = new GeoShapeShift (this, shift);
   return *shiftNode;

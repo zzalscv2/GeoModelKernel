@@ -159,11 +159,11 @@
 #include "CLHEP/Geometry/Plane3D.h"
 #include "CLHEP/Vector/Rotation.h"
 
-typedef HepGeom::Point3D<double> HVPoint3D;
-typedef HepGeom::Vector3D<double> HVNormal3D;
-typedef HepGeom::Normal3D<double> HVVector3D;
-typedef HepGeom::Plane3D<double> HVPlane3D;
-typedef CLHEP::HepRotation HVRotation;
+typedef Point3D<double> HVPoint3D;
+typedef Vector3D<double> HVNormal3D;
+typedef Normal3D<double> HVVector3D;
+typedef Plane3D<double> HVPlane3D;
+typedef Rotation3D HVRotation;
 
 #include <iostream>
 

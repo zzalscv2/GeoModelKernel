@@ -8,7 +8,7 @@
 #include "GeoSelClearAbsPosAction.h"
 #include <set>
 
-GeoAlignableTransform::GeoAlignableTransform (const HepGeom::Transform3D& transform)
+GeoAlignableTransform::GeoAlignableTransform (const Transform3D& transform)
   : GeoTransform(transform)
   , m_delta (nullptr)
 {
@@ -19,22 +19,22 @@ GeoAlignableTransform::~GeoAlignableTransform()
   delete m_delta;
 }
 
-HepGeom::Transform3D GeoAlignableTransform::getTransform(const GeoVAlignmentStore* store) const
+Transform3D GeoAlignableTransform::getTransform(const GeoVAlignmentStore* store) const
 {
-  const HepGeom::Transform3D* delta = (store==nullptr ? m_delta : store->getDelta(this));
-  return GeoTransform::getTransform(nullptr) * (delta==nullptr ? HepGeom::Transform3D() : *delta);
+  const Transform3D* delta = (store==nullptr ? m_delta : store->getDelta(this));
+  return GeoTransform::getTransform(nullptr) * (delta==nullptr ? Transform3D() : *delta);
 }
 
-void GeoAlignableTransform::setDelta (const HepGeom::Transform3D& delta, GeoVAlignmentStore* store)
+void GeoAlignableTransform::setDelta (const Transform3D& delta, GeoVAlignmentStore* store)
 {
   if(store==nullptr) {
-    if(m_delta && (*m_delta == delta)) return;
+    if(m_delta && (m_delta->isApprox(delta))) return;
     
     if(m_delta) {
       (*m_delta) = delta;
     }
     else {
-      m_delta = new HepGeom::Transform3D(delta);
+      m_delta = new Transform3D(delta);
     }
 
     std::set<GeoGraphNode*> uniqueParents;

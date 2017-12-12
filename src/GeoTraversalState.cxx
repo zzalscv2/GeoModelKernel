@@ -12,7 +12,7 @@ GeoTraversalState::~GeoTraversalState()
 {
 }
 
-const HepGeom::Transform3D & GeoTraversalState::getTransform () const
+const Transform3D & GeoTraversalState::getTransform () const
 {
   return m_transform;
 }
@@ -22,7 +22,7 @@ const std::string & GeoTraversalState::getName () const
   return m_name;
 }
 
-const HepGeom::Transform3D & GeoTraversalState::getDefTransform () const
+const Transform3D & GeoTraversalState::getDefTransform () const
 {
   return m_defTransform;
 }
@@ -32,17 +32,17 @@ const std::string & GeoTraversalState::getAbsoluteName () const
   return m_absName;
 }
 
-const HepGeom::Transform3D & GeoTraversalState::getDefAbsoluteTransform () const
+const Transform3D & GeoTraversalState::getDefAbsoluteTransform () const
 {
   return m_defAbsTransform;
 }
 
-const HepGeom::Transform3D & GeoTraversalState::getAbsoluteTransform () const
+const Transform3D & GeoTraversalState::getAbsoluteTransform () const
 {
   return m_absTransform;
 }
 
-void GeoTraversalState::setTransform (const HepGeom::Transform3D &transform)
+void GeoTraversalState::setTransform (const Transform3D &transform)
 {
   m_transform = transform;
   m_absTransform = m_absTransformList.top () * transform;
@@ -54,7 +54,7 @@ void GeoTraversalState::setName (const std::string &name)
   m_absName = m_absNameList.top () + "/" + name;
 }
 
-void GeoTraversalState::setDefTransform (const HepGeom::Transform3D &transform)
+void GeoTraversalState::setDefTransform (const Transform3D &transform)
 {
   m_defTransform = transform;
   m_defAbsTransform = m_defAbsTransformList.top () * transform;
@@ -72,7 +72,7 @@ void GeoTraversalState::nextLevel (const GeoVPhysVol* pv)
   //     
 
   m_absTransform = m_defAbsTransform = m_transform = m_defTransform =
-    HepGeom::Transform3D ();
+    Transform3D ();
 }
 
 void GeoTraversalState::previousLevel ()
@@ -83,7 +83,7 @@ void GeoTraversalState::previousLevel ()
   m_defAbsTransformList.pop ();
   m_absNameList.pop ();
   m_path.pop();
-  m_transform = m_defTransform = HepGeom::Transform3D ();
+  m_transform = m_defTransform = Transform3D ();
 }
 
 const GeoNodePath * GeoTraversalState::getPath () const

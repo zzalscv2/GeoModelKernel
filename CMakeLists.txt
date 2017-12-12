@@ -53,7 +53,8 @@ if(APPLE)
 
 
         # Find CLHEP:
-        #find_package(CLHEP REQUIRED)
+        # find_package(CLHEP REQUIRED)
+        find_package (Eigen3 REQUIRED)
 
         # Set include directories for Qt5 and Eigen to be included
         #set(EIGEN3_INCLUDE_DIR "/usr/local/include/eigen3")
@@ -71,8 +72,8 @@ include_directories( ${CLHEP_INCLUDE_DIRS} )
 
 # Set include path for CLHEP in mac osx
 if(APPLE)
-    set(INCLUDES ${CLHEP_INCLUDE_DIRS})
-    link_directories(/usr/local/lib)
+    set(INCLUDES ${CLHEP_INCLUDE_DIRS} ${EIGEN3_INCLUDE_DIRS})
+    link_directories(${CLHEP_LIBRARY})
 endif()
 
 # Create the library
@@ -88,7 +89,7 @@ target_link_libraries( ${module_dir} ${CLHEP_LIBRARIES} )
 
 # Link to CLHEP
 if(APPLE)
-    target_include_directories(${module_dir} PRIVATE ${INCLUDES})
+    target_include_directories(${module_dir} PUBLIC ${INCLUDES})
 endif()
 
 install( TARGETS ${module_dir} DESTINATION lib )
