@@ -17,7 +17,7 @@ variables:
     - mkdir install
     - cd build
     - cmake ${CMAKE_ARGS}  ..
-    - cmake --build .
+    - cmake --build . -- -j$(nproc)
     - cmake --build . -- install
 
 build_slc6:
