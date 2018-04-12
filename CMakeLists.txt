@@ -1,8 +1,6 @@
 cmake_minimum_required(VERSION 3.7)
 
-
 set(module_dir "GeoModelKernel")
-
 
 ###########################
 ### General Boilerplate ###
@@ -21,6 +19,8 @@ endif(CMAKE_BUILD_TYPE MATCHES Release)
 # Find includes in corresponding build directories
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
+# Find CLHEP
+find_package( CLHEP REQUIRED )
 
 # For Mac OSX
 if(APPLE)
@@ -59,8 +59,6 @@ if(APPLE)
         #set(EIGEN3_INCLUDE_DIR "/usr/local/include/eigen3")
 endif()
 
-
-
 ########################################
 ### GeoModelKernel compilation setup ###
 ########################################
@@ -69,7 +67,7 @@ endif()
 file(GLOB SOURCES src/*.cxx)
 file(GLOB HEADERS ${module_dir}/*.h)
 
-include_directories (${PROJECT_BINARY_DIR})
+include_directories( ${CLHEP_INCLUDE_DIRS} )
 
 # Set include path for CLHEP in mac osx
 if(APPLE)
@@ -79,31 +77,24 @@ endif()
 
 # Create the library
 if(UNIX AND NOT APPLE)
-    add_library(${module_dir} SHARED ${SOURCES} )
+    add_library( ${module_dir} SHARED ${SOURCES} )
 endif()
 if(APPLE)
     add_library(${module_dir} SHARED ${SOURCES} ${INCLUDES} )
 endif()
 
-# Set the libraries to be linked
-set(LIBS CLHEP)
-
 # Use the defined modules
-target_link_libraries(${module_dir} ${LIBS})
+target_link_libraries( ${module_dir} ${CLHEP_LIBRARIES} )
 
 # Link to CLHEP
 if(APPLE)
     target_include_directories(${module_dir} PRIVATE ${INCLUDES})
 endif()
 
-# Install target
-install(TARGETS ${module_dir}
-		DESTINATION ${PROJECT_BINARY_DIR}/local/lib)
-
-install(
-    DIRECTORY ${CMAKE_SOURCE_DIR}/${module_dir}/${module_dir}/
-    DESTINATION ${PROJECT_BINARY_DIR}/local/include/${module_dir}
-    FILES_MATCHING PATTERN "*.h")
+install( TARGETS ${module_dir} DESTINATION lib )
+install( DIRECTORY ${CMAKE_SOURCE_DIR}/${module_dir}
+	 DESTINATION include
+	 FILES_MATCHING PATTERN "*.h" )
 
 # Include in app bundle
 if(APPLE)
@@ -115,4 +106,3 @@ if(APPLE)
         DESTINATION ${PROJECT_BINARY_DIR}/local/bin/vp1light.app/Contents/local/include/${module_dir}
         FILES_MATCHING PATTERN "*.h")
 endif()
-
