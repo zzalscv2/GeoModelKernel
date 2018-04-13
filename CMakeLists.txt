@@ -32,10 +32,7 @@ find_package (Eigen3 REQUIRED)
 file(GLOB SOURCES src/*.cxx)
 file(GLOB HEADERS ${module_dir}/*.h)
 
-include_directories( ${CLHEP_INCLUDE_DIRS} )
-
 add_library(${module_dir} SHARED ${SOURCES})
-
 
 include_directories(${CLHEP_INCLUDE_DIRS})
 include_directories(${EIGEN3_INCLUDE_DIR})
