@@ -3,7 +3,7 @@
 */
 
 #include "GeoModelKernel/GeoAbsPositionInfo.h"
-#include "CLHEP/Geometry/Transform3D.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <memory>
 
 GeoAbsPositionInfo::GeoAbsPositionInfo()
@@ -30,7 +30,7 @@ void GeoAbsPositionInfo::clearDefAbsTransform ()
   m_defAbsTransform = nullptr;
 }
 
-void GeoAbsPositionInfo::setAbsTransform (const HepGeom::Transform3D &  xform)
+void GeoAbsPositionInfo::setAbsTransform (const Transform3D &  xform)
 {
   if (m_absTransform)
     {
@@ -38,11 +38,11 @@ void GeoAbsPositionInfo::setAbsTransform (const HepGeom::Transform3D &  xform)
     }
   else
     {
-      m_absTransform = new HepGeom::Transform3D (xform);
+      m_absTransform = new Transform3D (xform);
     }
 }
 
-void GeoAbsPositionInfo::setDefAbsTransform (const HepGeom::Transform3D &  xform)
+void GeoAbsPositionInfo::setDefAbsTransform (const Transform3D &  xform)
 {
   if (m_defAbsTransform)
     {
@@ -50,6 +50,6 @@ void GeoAbsPositionInfo::setDefAbsTransform (const HepGeom::Transform3D &  xform
     }
   else
     {
-      m_defAbsTransform = new HepGeom::Transform3D (xform);
+      m_defAbsTransform = new Transform3D (xform);
     }
 }

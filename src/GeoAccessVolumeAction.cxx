@@ -117,12 +117,12 @@ PVConstLink GeoAccessVolumeAction::getVolume () const
   return m_volume;
 }
 
-const HepGeom::Transform3D & GeoAccessVolumeAction::getTransform () const
+const Transform3D & GeoAccessVolumeAction::getTransform () const
 {
   return m_transform;
 }
 
-const HepGeom::Transform3D & GeoAccessVolumeAction::getDefTransform () const
+const Transform3D & GeoAccessVolumeAction::getDefTransform () const
 {
   return m_defTransform;
 }

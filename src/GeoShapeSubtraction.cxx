@@ -63,23 +63,23 @@ void GeoShapeSubtraction::exec (GeoShapeAction *action) const
       action->getPath ()->pop ();
       return;
     }
-  
+
   if (action->getDepthLimit ().isValid ()
       && action->getPath ()->getLength () > action->getDepthLimit ())
     {
     }
 
-  else 
-	{
+  else
+  {
     m_opA->exec(action);
     if (action->shouldTerminate ())
-	{
+  {
       action->getPath ()->pop ();
       return;
-	}
+  }
     m_opB->exec(action);
     if (action->shouldTerminate ())
-	{
+  {
       action->getPath ()->pop ();
       return;
     }

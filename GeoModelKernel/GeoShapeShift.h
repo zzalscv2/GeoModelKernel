@@ -6,12 +6,12 @@
 #define GEOMODELKERNEL_GEOSHAPESHIFT_H
 
 #include "GeoModelKernel/GeoShape.h"
-#include "CLHEP/Geometry/Transform3D.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 
 class GeoShapeShift : public GeoShape
 {
  public:
-  GeoShapeShift (const GeoShape* A, const HepGeom::Transform3D &X);
+  GeoShapeShift (const GeoShape* A, const Transform3D &X);
   
   //	Returns the volume of the shape, for mass inventory
   virtual double volume () const;
@@ -26,7 +26,7 @@ class GeoShapeShift : public GeoShape
   const GeoShape* getOp () const;
   
   //	Returns the shift of this shape.
-  const HepGeom::Transform3D & getX () const;
+  const Transform3D & getX () const;
   
   //	Executes a GeoShapeAction
   virtual void exec (GeoShapeAction *action) const;
@@ -48,7 +48,7 @@ class GeoShapeShift : public GeoShape
   const GeoShape* m_op;
 
   //	Gives the amount by which the volume is shifted.
-  HepGeom::Transform3D m_shift;
+  Transform3D m_shift;
   
   static const std::string s_classType;
   static const ShapeType s_classTypeID;

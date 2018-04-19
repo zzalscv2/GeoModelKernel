@@ -5,7 +5,7 @@
 #include "GeoModelKernel/GeoTransform.h"
 #include "GeoModelKernel/GeoNodeAction.h"
 
-GeoTransform::GeoTransform (const HepGeom::Transform3D& transform)
+GeoTransform::GeoTransform (const Transform3D& transform)
   : m_transform(transform)
 {
 }
@@ -14,12 +14,12 @@ GeoTransform::~GeoTransform()
 {
 }
 
-HepGeom::Transform3D GeoTransform::getTransform(const GeoVAlignmentStore* /*store*/) const
+Transform3D GeoTransform::getTransform(const GeoVAlignmentStore* /*store*/) const
 {
   return m_transform;
 }
 
-HepGeom::Transform3D GeoTransform::getDefTransform(const GeoVAlignmentStore* /*store*/) const
+Transform3D GeoTransform::getDefTransform(const GeoVAlignmentStore* /*store*/) const
 {
   return m_transform;
 }

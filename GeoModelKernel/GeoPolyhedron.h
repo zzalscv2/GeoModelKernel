@@ -29,7 +29,6 @@
 // ********************************************************************
 //
 //
-//
 // Class Description:
 // GeoPolyhedron is an intermediate class between description of a shape
 // and visualization systems. It is intended to provide some service like:
@@ -153,18 +152,7 @@
 // 25.05.01 E.Chernyaev
 // - added GetSurfaceArea() and GetVolume();
 //
-#include "CLHEP/Geometry/Point3D.h"
-#include "CLHEP/Geometry/Vector3D.h"
-#include "CLHEP/Geometry/Normal3D.h"
-#include "CLHEP/Geometry/Plane3D.h"
-#include "CLHEP/Vector/Rotation.h"
-
-typedef HepGeom::Point3D<double> HVPoint3D;
-typedef HepGeom::Vector3D<double> HVNormal3D;
-typedef HepGeom::Normal3D<double> HVVector3D;
-typedef HepGeom::Plane3D<double> HVPlane3D;
-typedef CLHEP::HepRotation HVRotation;
-
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <iostream>
 
 #ifndef DEFAULT_NUMBER_OF_STEPS
@@ -207,7 +195,7 @@ private:
 
 protected:
   int m_nvert, m_nface;
-  HVPoint3D *m_pV;
+  Vector3D *m_pV;
   GeoFacet *m_pF;
 
   // Allocate memory for GeoPolyhedron
@@ -217,7 +205,7 @@ protected:
   int FindNeighbour (int iFace, int iNode, int iOrder) const;
 
   // Find normal at node
-  HVNormal3D FindNodeNormal (int iFace, int iNode) const;
+  Vector3D FindNodeNormal (int iFace, int iNode) const;
 
   // Create GeoPolyhedron for prism with quadrilateral base
   void CreatePrism ();
@@ -245,7 +233,7 @@ protected:
 public:
   // Constructor
     GeoPolyhedron (int Nvert = 0, int Nface = 0):m_nvert (Nvert), m_nface (Nface),
-    m_pV (Nvert ? new HVPoint3D[Nvert + 1] : 0),
+    m_pV (Nvert ? new Vector3D[Nvert + 1] : 0),
     m_pF (Nface ? new GeoFacet[Nface + 1] : 0)
   {
   }
@@ -276,21 +264,21 @@ public:
   }
 
   // Transform the polyhedron
-  GeoPolyhedron & Transform (const HVRotation & rot,
-			     const HVVector3D & trans);
+  GeoPolyhedron & Transform (const RotationMatrix3D & rot,
+			                       const Vector3D & trans);
 
   // Get next vertex index of the quadrilateral
   bool GetNextVertexIndex (int &index, int &edgeFlag) const;
 
   // Get vertex by index 
-  HVPoint3D GetVertex (int index) const;
+  Vector3D GetVertex (int index) const;
 
   // Get next vertex + edge visibility of the quadrilateral
-  bool GetNextVertex (HVPoint3D & vertex, int &edgeFlag) const;
+  bool GetNextVertex (Vector3D & vertex, int &edgeFlag) const;
 
   // Get next vertex + edge visibility + normal of the quadrilateral
-  bool GetNextVertex (HVPoint3D & vertex, int &edgeFlag,
-		      HVNormal3D & normal) const;
+  bool GetNextVertex (Vector3D & vertex, int &edgeFlag,
+		      Vector3D & normal) const;
 
   // Get indeces of the next edge with indeces of the faces
   bool GetNextEdgeIndeces (int &i1, int &i2, int &edgeFlag,
@@ -300,10 +288,10 @@ public:
   bool GetNextEdgeIndeces (int &i1, int &i2, int &edgeFlag) const;
 
   // Get next edge
-  bool GetNextEdge (HVPoint3D & p1, HVPoint3D & p2, int &edgeFlag) const;
+  bool GetNextEdge (Vector3D & p1, Vector3D & p2, int &edgeFlag) const;
 
   // Get next edge
-  bool GetNextEdge (HVPoint3D & p1, HVPoint3D & p2, int &edgeFlag,
+  bool GetNextEdge (Vector3D & p1, Vector3D & p2, int &edgeFlag,
 		    int &iface1, int &iface2) const;
 
   // Get face by index
@@ -311,24 +299,24 @@ public:
 		 int *edgeFlags = 0, int *iFaces = 0) const;
 
   // Get face by index
-  void GetFacet (int iFace, int &n, HVPoint3D * nodes,
-		 int *edgeFlags = 0, HVNormal3D * normals = 0) const;
+  void GetFacet (int iFace, int &n, Vector3D * nodes,
+		 int *edgeFlags = 0, Vector3D * normals = 0) const;
 
   // Get next face with normals at the nodes
-  bool GetNextFacet (int &n, HVPoint3D * nodes,
-		     int *edgeFlags = 0, HVNormal3D * normals = 0) const;
+  bool GetNextFacet (int &n, Vector3D * nodes,
+		     int *edgeFlags = 0, Vector3D * normals = 0) const;
 
   // Get normal of the face given by index
-  HVNormal3D GetNormal (int iFace) const;
+  Vector3D GetNormal (int iFace) const;
 
   // Get unit normal of the face given by index
-  HVNormal3D GetUnitNormal (int iFace) const;
+  Vector3D GetUnitNormal (int iFace) const;
 
   // Get normal of the next face
-  bool GetNextNormal (HVNormal3D & normal) const;
+  bool GetNextNormal (Vector3D & normal) const;
 
   // Get normal of unit length of the next face 
-  bool GetNextUnitNormal (HVNormal3D & normal) const;
+  bool GetNextUnitNormal (Vector3D & normal) const;
 
   // Boolean operations 
   GeoPolyhedron add (const GeoPolyhedron & p) const;

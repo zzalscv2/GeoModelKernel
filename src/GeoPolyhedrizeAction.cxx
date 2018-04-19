@@ -31,8 +31,8 @@ GeoPolyhedrizeAction::~GeoPolyhedrizeAction()
 
 void GeoPolyhedrizeAction::handleShift (const GeoShapeShift *shift)
 {
-  shift->getOp()->exec(this); 
-  m_polyhedron->Transform (shift->getX().getRotation (), shift->getX().getTranslation());
+  shift->getOp()->exec(this);
+  m_polyhedron->Transform (shift->getX().matrix().block<3,3>(0,0), shift->getX().translation());
 }
 
 void GeoPolyhedrizeAction::handleUnion (const GeoShapeUnion *unio)
@@ -62,29 +62,29 @@ void GeoPolyhedrizeAction::handleSubtraction (const GeoShapeSubtraction *subtrac
 void GeoPolyhedrizeAction::handleBox (const GeoBox *box)
 {
   m_polyhedron=new GeoPolyhedronBox (box->getXHalfLength(),
-				     box->getYHalfLength(),
-				     box->getZHalfLength());
+             box->getYHalfLength(),
+             box->getZHalfLength());
 }
 
 void GeoPolyhedrizeAction::handleCons (const GeoCons *cons)
 {
-  m_polyhedron = new GeoPolyhedronCons (cons->getRMin1(), 
-					cons->getRMax1(), 
-					cons->getRMin2(), 
-					cons->getRMax2(), 
-					cons->getDZ(),
-					cons->getSPhi(), 
-					cons->getDPhi());
+  m_polyhedron = new GeoPolyhedronCons (cons->getRMin1(),
+          cons->getRMax1(),
+          cons->getRMin2(),
+          cons->getRMax2(),
+          cons->getDZ(),
+          cons->getSPhi(),
+          cons->getDPhi());
 }
 
 void GeoPolyhedrizeAction::handlePara (const GeoPara *para)
 {
   m_polyhedron=new GeoPolyhedronPara(para->getXHalfLength(),
-				     para->getYHalfLength(),
-				     para->getZHalfLength(),
-				     para->getAlpha(),
-				     para->getTheta(),
-				     para->getPhi());
+             para->getYHalfLength(),
+             para->getZHalfLength(),
+             para->getAlpha(),
+             para->getTheta(),
+             para->getPhi());
 }
 
 void GeoPolyhedrizeAction::handlePcon (const GeoPcon *pcon)
@@ -128,39 +128,39 @@ void GeoPolyhedrizeAction::handlePgon (const GeoPgon *pgon)
 void GeoPolyhedrizeAction::handleTrap (const GeoTrap *trap)
 {
   m_polyhedron = new GeoPolyhedronTrap (trap->getZHalfLength(),
-					trap->getTheta(),
-					trap->getPhi(),
-					trap->getDydzn(),
-					trap->getDxdyndzn(),
-					trap->getDxdypdzn(), 0,
-					trap->getDydzp(), 
-					trap->getDxdyndzp(), 
-					trap->getDxdypdzp(),0);
+          trap->getTheta(),
+          trap->getPhi(),
+          trap->getDydzn(),
+          trap->getDxdyndzn(),
+          trap->getDxdypdzn(), 0,
+          trap->getDydzp(),
+          trap->getDxdyndzp(),
+          trap->getDxdypdzp(),0);
 }
 
 void GeoPolyhedrizeAction::handleTrd (const GeoTrd *trd)
 {
   m_polyhedron = new GeoPolyhedronTrd2 (trd->getXHalfLength1(),
-					trd->getXHalfLength2(),
-					trd->getYHalfLength1(),
-					trd->getYHalfLength2(),
-					trd->getZHalfLength());
+          trd->getXHalfLength2(),
+          trd->getYHalfLength1(),
+          trd->getYHalfLength2(),
+          trd->getZHalfLength());
 }
 
 void GeoPolyhedrizeAction::handleTube (const GeoTube *tube)
 {
   m_polyhedron = new GeoPolyhedronTube (tube->getRMin(),
-					tube->getRMax(),
-					tube->getZHalfLength());
+          tube->getRMax(),
+          tube->getZHalfLength());
 }
 
 void GeoPolyhedrizeAction::handleTubs (const GeoTubs *tubs)
 {
-  m_polyhedron= new GeoPolyhedronTubs (tubs->getRMin(), 
-				       tubs->getRMax(), 
-				       tubs->getZHalfLength(),
-				       tubs->getSPhi(),
-				       tubs->getDPhi());
+  m_polyhedron= new GeoPolyhedronTubs (tubs->getRMin(),
+               tubs->getRMax(),
+               tubs->getZHalfLength(),
+               tubs->getSPhi(),
+               tubs->getDPhi());
 }
 
 const GeoPolyhedron * GeoPolyhedrizeAction::getPolyhedron () const

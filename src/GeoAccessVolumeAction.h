@@ -6,7 +6,7 @@
 #define GeoAccessVolumeAction_h 1
 
 #include "GeoModelKernel/GeoNodeAction.h"
-#include "CLHEP/Geometry/Transform3D.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <vector>
 
 class GeoVPhysVol;
@@ -39,10 +39,10 @@ class GeoAccessVolumeAction final : public GeoNodeAction
   PVConstLink getVolume () const;
 
   /// Returns the transformation to the volume.
-  const HepGeom::Transform3D & getTransform () const;
+  const Transform3D & getTransform () const;
 
   /// Returns the default ransformation to the volume.
-  const HepGeom::Transform3D & getDefTransform () const;
+  const Transform3D & getDefTransform () const;
 
   /// Returns the name of the volume.  From nametag or serial denominator.
   const std::string & getName () const;
@@ -74,10 +74,10 @@ class GeoAccessVolumeAction final : public GeoNodeAction
   PVConstLink m_volume;
 
   /// The transformation to the ith volume.
-  HepGeom::Transform3D m_transform;
+  Transform3D m_transform;
 
   /// The default transformation to the ith volume.
-  HepGeom::Transform3D m_defTransform;
+  Transform3D m_defTransform;
 
   /// The volume which we are interested in seeking.
   unsigned int m_index;

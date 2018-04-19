@@ -3,7 +3,6 @@
 */
 
 #include "GeoModelKernel/GeoElement.h"
-#include "CLHEP/Units/PhysicalConstants.h"
 #include <cmath>
 
 GeoElement::GeoElement (const std::string &Name, const std::string &Symbol, double Z, double A)
@@ -23,7 +22,7 @@ double GeoElement::getRadTsai() const
 {
   // Compute Coulomb correction factor (Phys Rev. D50 3-1 (1994) page 1254)
   const double k1 = 0.0083, k2 = 0.20206, k3 = 0.0020, k4 = 0.0369;
-  double az2 = (CLHEP::fine_structure_const*m_z)*(CLHEP::fine_structure_const*m_z);
+  double az2 = (GeoModelKernelUnits::fine_structure_const*m_z)*(GeoModelKernelUnits::fine_structure_const*m_z);
   double az4 = az2 * az2;
 
   double coulomb = (k1*az4 + k2 + 1./(1.+az2))*az2 - (k3*az4 + k4)*az4;
@@ -44,6 +43,6 @@ double GeoElement::getRadTsai() const
     Lprad = std::log(1194.) - 2*logZ3;
   }
 
-  double radTsai = 4*CLHEP::alpha_rcl2*m_z*(m_z*(Lrad-coulomb) + Lprad);
+  double radTsai = 4*GeoModelKernelUnits::alpha_rcl2*m_z*(m_z*(Lrad-coulomb) + Lprad);
   return radTsai;
 }

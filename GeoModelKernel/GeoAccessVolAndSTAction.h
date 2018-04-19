@@ -15,7 +15,7 @@
  */
 
 #include "GeoModelKernel/GeoNodeAction.h"
-#include "CLHEP/Geometry/Transform3D.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <vector>
 
 class GeoVPhysVol;
@@ -32,17 +32,17 @@ class GeoAccessVolAndSTAction final : public GeoNodeAction
   virtual void handleFullPhysVol(const GeoFullPhysVol* vol) override;
 
   PVConstLink getVolume() const;
-  const HepGeom::Transform3D & getTransform() const;
-  const HepGeom::Transform3D & getDefTransform() const;
+  const Transform3D & getTransform() const;
+  const Transform3D & getDefTransform() const;
   const std::string & getName() const;
 
-  virtual void handleNameTag(const GeoNameTag *nameTag);
-  virtual void handleSerialDenominator(const GeoSerialDenominator* sD);
+  virtual void handleNameTag(const GeoNameTag *nameTag) override final;
+  virtual void handleSerialDenominator(const GeoSerialDenominator* sD) override final;
 
-  virtual void handleSerialTransformer(const GeoSerialTransformer* sT);
+  virtual void handleSerialTransformer(const GeoSerialTransformer* sT) override final;
   const GeoSerialTransformer* getSerialTransformer() const;
 
-  virtual void handleIdentifierTag(const GeoIdentifierTag* idTag);
+  virtual void handleIdentifierTag(const GeoIdentifierTag* idTag) override final;
 
   Query<unsigned int> getId() const;
 
@@ -57,8 +57,8 @@ class GeoAccessVolAndSTAction final : public GeoNodeAction
   const GeoSerialTransformer* m_serialTransformer;
  
   /// The transformation and default transformation to the ith volume.
-  HepGeom::Transform3D m_transform;
-  HepGeom::Transform3D m_defTransform;
+  Transform3D m_transform;
+  Transform3D m_defTransform;
 
   unsigned int m_index;
   unsigned int m_counter;
