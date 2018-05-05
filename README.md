@@ -2,13 +2,13 @@
 
 ## Dependencies
 
-### CLHEP
+### GeoGenericFunctions
 
-- Download CLHEP (http://proj-clhep.web.cern.ch/proj-clhep/index.html#download) or clone it (https://gitlab.cern.ch/CLHEP/CLHEP.git)
+- Clone it (https://gitlab.cern.ch/GeoModelDev/GeoGenericFunctions.git)
 - Compile:
-  * `mkdir build_cl`
-  * `cd build_cl`
-  * `cmake -DCMAKE_INSTALL_PREFIX=../install ../CLHEP`
+  * `mkdir build_gf`
+  * `cd build_gf`
+  * `cmake -DCMAKE_INSTALL_PREFIX=../install ../GeoGenericFunctions`
   * `make`
   * `make install`
 
@@ -16,6 +16,6 @@
 
 - `mkdir build_gm`
 - `cd build_gm`
-- `cmake -DCMAKE_INSTALL_PREFIX=../install ../GeoModelKernel`
+- `cmake -DCMAKE_INSTALL_PREFIX=../install -DGeoGenericFunctions_DIR=../build_gf ../GeoModelKernel`
 - `make`
 - `make install`
