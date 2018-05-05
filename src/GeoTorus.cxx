@@ -3,7 +3,6 @@
 */
 
 #include "GeoModelKernel/GeoTorus.h"
-#include "GeoModelKernel/GeoPolyhedron.h"
 #include "GeoModelKernel/GeoShapeAction.h"
 
 const std::string GeoTorus::s_classType = "Torus";

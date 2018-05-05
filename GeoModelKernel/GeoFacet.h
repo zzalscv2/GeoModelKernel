@@ -15,10 +15,10 @@
  */
 
 #include "GeoModelKernel/RCBase.h"
-#include "CLHEP/Vector/ThreeVector.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <vector>
 
-typedef CLHEP::Hep3Vector GeoFacetVertex;
+typedef Vector3D GeoFacetVertex;
 
 // ** Base class
 class GeoFacet : public RCBase

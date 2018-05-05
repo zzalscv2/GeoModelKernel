@@ -99,8 +99,8 @@ void GeoVolumeCursor::handlePhysVol (const GeoPhysVol *vol)
   m_volume = vol;
   unsigned int listSize = m_pendingTransformList.size ();
   if (listSize == 0) {
-    m_transform    = HepGeom::Transform3D();
-    m_defTransform = HepGeom::Transform3D();
+    m_transform    = Transform3D();
+    m_defTransform = Transform3D();
   }
   else {
     m_transform = m_pendingTransformList[0]->getTransform(m_alignStore);
@@ -118,8 +118,8 @@ void GeoVolumeCursor::handleFullPhysVol (const GeoFullPhysVol *vol)
   m_volume = vol;
   unsigned int listSize = m_pendingTransformList.size ();
   if (listSize == 0) {
-    m_transform    = HepGeom::Transform3D();
-    m_defTransform = HepGeom::Transform3D();
+    m_transform    = Transform3D();
+    m_defTransform = Transform3D();
   }
   else {
     m_transform = m_pendingTransformList[0]->getTransform(m_alignStore);
@@ -142,8 +142,8 @@ void GeoVolumeCursor::handleSerialTransformer (const GeoSerialTransformer  *sT)
   
   unsigned int listSize = m_pendingTransformList.size ();
   if (listSize == 0) {
-    m_transform    = HepGeom::Transform3D();
-    m_defTransform = HepGeom::Transform3D();
+    m_transform    = Transform3D();
+    m_defTransform = Transform3D();
   }
   else {
     m_transform = m_pendingTransformList[0]->getTransform(m_alignStore);
@@ -188,7 +188,7 @@ PVConstLink GeoVolumeCursor::getVolume () const
   return m_volume;
 }
 
-HepGeom::Transform3D GeoVolumeCursor::getTransform () const
+Transform3D GeoVolumeCursor::getTransform () const
 {
   if (m_minorLimit) {
     return m_transform*m_serialTransformer->getTransform(m_minorIndex);
@@ -198,7 +198,7 @@ HepGeom::Transform3D GeoVolumeCursor::getTransform () const
   }
 }
 
-HepGeom::Transform3D GeoVolumeCursor::getDefTransform () const
+Transform3D GeoVolumeCursor::getDefTransform () const
 {
   if (m_minorLimit) {
     return m_transform*m_serialTransformer->getTransform(m_minorIndex);

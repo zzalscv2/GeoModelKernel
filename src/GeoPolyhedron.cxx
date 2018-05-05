@@ -7,7 +7,7 @@
 #define perMillion 0.000001
 #define deg (M_PI/180.0)
 
-#include <float.h>		//G.Barrand : to have DBL_EPSILON on Windows.
+#include <float.h>    //G.Barrand : to have DBL_EPSILON on Windows.
 
 // G.Barrand : introduce iabs to avoid a mess with cmath and some compiler.
 inline int
@@ -50,7 +50,7 @@ ffabs (float a)
 // ********************************************************************
 //
 //
-// 
+//
 //
 // G4 Polyhedron library
 //
@@ -103,7 +103,7 @@ std::ostream & operator<< (std::ostream & ostr, const GeoPolyhedron & ph)
     {
       ostr << "xyz(" << i << ")="
         << ph.m_pV[i][0] << ' ' << ph.m_pV[i][1] << ' ' << ph.m_pV[i][2]
-	<< std::endl;
+  << std::endl;
     }
   for (i = 1; i <= ph.m_nface; i++)
     {
@@ -124,13 +124,13 @@ GeoPolyhedron::GeoPolyhedron (const GeoPolyhedron & from)
     {
       m_nvert = from.m_nvert;
       m_nface = from.m_nface;
-      m_pV = new HVPoint3D[m_nvert + 1];
+      m_pV = new Vector3D[m_nvert + 1];
       m_pF = new GeoFacet[m_nface + 1];
       int i;
       for (i = 0; i <= m_nvert; i++)
-	m_pV[i] = from.m_pV[i];
+  m_pV[i] = from.m_pV[i];
       for (i = 0; i <= m_nface; i++)
-	m_pF[i] = from.m_pF[i];
+  m_pF[i] = from.m_pF[i];
     }
   else
     {
@@ -159,14 +159,14 @@ GeoPolyhedron & GeoPolyhedron::operator= (const GeoPolyhedron & from)
     {
       m_nvert = from.m_nvert;
       m_nface = from.m_nface;
-      m_pV = new HVPoint3D[m_nvert + 1];
+      m_pV = new Vector3D[m_nvert + 1];
       m_pF = new GeoFacet[m_nface + 1];
       int
-	i;
+  i;
       for (i = 1; i <= m_nvert; i++)
-	m_pV[i] = from.m_pV[i];
+  m_pV[i] = from.m_pV[i];
       for (i = 1; i <= m_nface; i++)
-	m_pF[i] = from.m_pF[i];
+  m_pF[i] = from.m_pF[i];
     }
   else
     {
@@ -193,26 +193,26 @@ GeoPolyhedron::FindNeighbour (int iFace, int iNode, int iOrder) const
   for (i = 0; i < 4; i++)
     {
       if (iNode == iabs (m_pF[iFace].m_edge[i].v))
-	break;
+  break;
     }
   if (i == 4)
     {
       std::cerr
-	<< "GeoPolyhedron::FindNeighbour: face " << iFace
-	<< " has no node " << iNode << std::endl;
+  << "GeoPolyhedron::FindNeighbour: face " << iFace
+  << " has no node " << iNode << std::endl;
       return 0;
     }
   if (iOrder < 0)
     {
       if (--i < 0)
-	i = 3;
+  i = 3;
       if (m_pF[iFace].m_edge[i].v == 0)
-	i = 2;
+  i = 2;
     }
   return (m_pF[iFace].m_edge[i].v > 0) ? 0 : m_pF[iFace].m_edge[i].f;
 }
 
-HVNormal3D GeoPolyhedron::FindNodeNormal (int iFace, int iNode) const
+Vector3D GeoPolyhedron::FindNodeNormal (int iFace, int iNode) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::FindNodeNormal               Date:    22.11.99 *
@@ -222,7 +222,7 @@ HVNormal3D GeoPolyhedron::FindNodeNormal (int iFace, int iNode) const
  *                                                                     *
  ***********************************************************************/
 {
-  HVNormal3D
+  Vector3D
     normal =
     GetUnitNormal (iFace);
   int
@@ -237,22 +237,21 @@ HVNormal3D GeoPolyhedron::FindNodeNormal (int iFace, int iNode) const
     {
       k = FindNeighbour (k, iNode, iOrder);
       if (k == iFace)
-	break;
+  break;
       if (k > 0)
-	{
-	  n++;
-	  normal += GetUnitNormal (k);
-	}
+  {
+    n++;
+    normal += GetUnitNormal (k);
+  }
       else
-	{
-	  if (iOrder < 0)
-	    break;
-	  k = iFace;
-	  iOrder = -iOrder;
-	}
+  {
+    if (iOrder < 0)
+      break;
+    k = iFace;
+    iOrder = -iOrder;
+  }
     }
-  normal.setMag (1.0);
-  return normal;
+  return normal.normalized();
 }
 
 void
@@ -270,9 +269,9 @@ GeoPolyhedron::SetNumberOfRotationSteps (int n)
   if (n < nMin)
     {
       std::cerr
-	<< "GeoPolyhedron::SetNumberOfRotationSteps: attempt to set the\n"
-	<< "number of steps per circle < " << nMin << "; forced to " << nMin
-	<< std::endl;
+  << "GeoPolyhedron::SetNumberOfRotationSteps: attempt to set the\n"
+  << "number of steps per circle < " << nMin << "; forced to " << nMin
+  << std::endl;
       s_fNumberOfRotationSteps = nMin;
     }
   else
@@ -297,7 +296,7 @@ GeoPolyhedron::AllocateMemory (int Nvert, int Nface)
 {
   m_nvert = Nvert;
   m_nface = Nface;
-  m_pV = new HVPoint3D[m_nvert + 1];
+  m_pV = new Vector3D[m_nvert + 1];
   m_pF = new GeoFacet[m_nface + 1];
 }
 
@@ -325,8 +324,8 @@ GeoPolyhedron::CreatePrism ()
 
 void
 GeoPolyhedron::RotateEdge (int k1, int k2, double r1, double r2,
-			   int v1, int v2, int vEdge,
-			   bool ifWholeCircle, int ns, int &kface)
+         int v1, int v2, int vEdge,
+         bool ifWholeCircle, int ns, int &kface)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::RotateEdge                   Date:    05.12.96 *
@@ -359,64 +358,64 @@ GeoPolyhedron::RotateEdge (int k1, int k2, double r1, double r2,
   if (ns == 1)
     {
       if (r1 == 0.)
-	{
-	  m_pF[kface++] = GeoFacet (i1, 0, v2 * i2, 0, (i2 + 1), 0);
-	}
+  {
+    m_pF[kface++] = GeoFacet (i1, 0, v2 * i2, 0, (i2 + 1), 0);
+  }
       else if (r2 == 0.)
-	{
-	  m_pF[kface++] = GeoFacet (i1, 0, i2, 0, v1 * (i1 + 1), 0);
-	}
+  {
+    m_pF[kface++] = GeoFacet (i1, 0, i2, 0, v1 * (i1 + 1), 0);
+  }
       else
-	{
-	  m_pF[kface++] =
-	    GeoFacet (i1, 0, v2 * i2, 0, (i2 + 1), 0, v1 * (i1 + 1), 0);
-	}
+  {
+    m_pF[kface++] =
+      GeoFacet (i1, 0, v2 * i2, 0, (i2 + 1), 0, v1 * (i1 + 1), 0);
+  }
     }
   else
     {
       if (r1 == 0.)
-	{
-	  m_pF[kface++] =
-	    GeoFacet (vv * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0);
-	  for (i2++, i = 1; i < ns - 1; i2++, i++)
-	    {
-	      m_pF[kface++] =
-		GeoFacet (vEdge * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0);
-	    }
-	  m_pF[kface++] = GeoFacet (vEdge * i1, 0, v2 * i2, 0, vv * ii2, 0);
-	}
+  {
+    m_pF[kface++] =
+      GeoFacet (vv * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0);
+    for (i2++, i = 1; i < ns - 1; i2++, i++)
+      {
+        m_pF[kface++] =
+    GeoFacet (vEdge * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0);
+      }
+    m_pF[kface++] = GeoFacet (vEdge * i1, 0, v2 * i2, 0, vv * ii2, 0);
+  }
       else if (r2 == 0.)
-	{
-	  m_pF[kface++] =
-	    GeoFacet (vv * i1, 0, vEdge * i2, 0, v1 * (i1 + 1), 0);
-	  for (i1++, i = 1; i < ns - 1; i1++, i++)
-	    {
-	      m_pF[kface++] =
-		GeoFacet (vEdge * i1, 0, vEdge * i2, 0, v1 * (i1 + 1), 0);
-	    }
-	  m_pF[kface++] = GeoFacet (vEdge * i1, 0, vv * i2, 0, v1 * ii1, 0);
-	}
+  {
+    m_pF[kface++] =
+      GeoFacet (vv * i1, 0, vEdge * i2, 0, v1 * (i1 + 1), 0);
+    for (i1++, i = 1; i < ns - 1; i1++, i++)
+      {
+        m_pF[kface++] =
+    GeoFacet (vEdge * i1, 0, vEdge * i2, 0, v1 * (i1 + 1), 0);
+      }
+    m_pF[kface++] = GeoFacet (vEdge * i1, 0, vv * i2, 0, v1 * ii1, 0);
+  }
       else
-	{
-	  m_pF[kface++] =
-	    GeoFacet (vv * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0,
-		      v1 * (i1 + 1), 0);
-	  for (i1++, i2++, i = 1; i < ns - 1; i1++, i2++, i++)
-	    {
-	      m_pF[kface++] =
-		GeoFacet (vEdge * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0,
-			  v1 * (i1 + 1), 0);
-	    }
-	  m_pF[kface++] =
-	    GeoFacet (vEdge * i1, 0, v2 * i2, 0, vv * ii2, 0, v1 * ii1, 0);
-	}
+  {
+    m_pF[kface++] =
+      GeoFacet (vv * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0,
+          v1 * (i1 + 1), 0);
+    for (i1++, i2++, i = 1; i < ns - 1; i1++, i2++, i++)
+      {
+        m_pF[kface++] =
+    GeoFacet (vEdge * i1, 0, v2 * i2, 0, vEdge * (i2 + 1), 0,
+        v1 * (i1 + 1), 0);
+      }
+    m_pF[kface++] =
+      GeoFacet (vEdge * i1, 0, v2 * i2, 0, vv * ii2, 0, v1 * ii1, 0);
+  }
     }
 }
 
 void
 GeoPolyhedron::SetSideFacets (int ii[4], int vv[4],
-			      int *kk, double *r,
-			      double dphi, int ns, int &kface)
+            int *kk, double *r,
+            double dphi, int ns, int &kface)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::SetSideFacets                Date:    20.05.97 *
@@ -436,14 +435,14 @@ GeoPolyhedron::SetSideFacets (int ii[4], int vv[4],
 {
   int k1, k2, k3, k4;
   if (fabs (dphi - M_PI) < perMillion)
-    {				// half a circle
+    {        // half a circle
       for (int i = 0; i < 4; i++)
-	{
-	  k1 = ii[i];
-	  k2 = (i == 3) ? ii[0] : ii[i + 1];
-	  if (r[k1] == 0. && r[k2] == 0.)
-	    vv[i] = -1;
-	}
+  {
+    k1 = ii[i];
+    k2 = (i == 3) ? ii[0] : ii[i + 1];
+    if (r[k1] == 0. && r[k2] == 0.)
+      vv[i] = -1;
+  }
     }
 
   if (ii[1] == ii[2])
@@ -453,11 +452,11 @@ GeoPolyhedron::SetSideFacets (int ii[4], int vv[4],
       k3 = kk[ii[3]];
       m_pF[kface++] = GeoFacet (vv[0] * k1, 0, vv[2] * k2, 0, vv[3] * k3, 0);
       if (r[ii[0]] != 0.)
-	k1 += ns;
+  k1 += ns;
       if (r[ii[2]] != 0.)
-	k2 += ns;
+  k2 += ns;
       if (r[ii[3]] != 0.)
-	k3 += ns;
+  k3 += ns;
       m_pF[kface++] = GeoFacet (vv[2] * k3, 0, vv[0] * k2, 0, vv[3] * k1, 0);
     }
   else if (kk[ii[0]] == kk[ii[1]])
@@ -467,11 +466,11 @@ GeoPolyhedron::SetSideFacets (int ii[4], int vv[4],
       k3 = kk[ii[3]];
       m_pF[kface++] = GeoFacet (vv[1] * k1, 0, vv[2] * k2, 0, vv[3] * k3, 0);
       if (r[ii[0]] != 0.)
-	k1 += ns;
+  k1 += ns;
       if (r[ii[2]] != 0.)
-	k2 += ns;
+  k2 += ns;
       if (r[ii[3]] != 0.)
-	k3 += ns;
+  k3 += ns;
       m_pF[kface++] = GeoFacet (vv[2] * k3, 0, vv[1] * k2, 0, vv[3] * k1, 0);
     }
   else if (kk[ii[2]] == kk[ii[3]])
@@ -481,11 +480,11 @@ GeoPolyhedron::SetSideFacets (int ii[4], int vv[4],
       k3 = kk[ii[2]];
       m_pF[kface++] = GeoFacet (vv[0] * k1, 0, vv[1] * k2, 0, vv[3] * k3, 0);
       if (r[ii[0]] != 0.)
-	k1 += ns;
+  k1 += ns;
       if (r[ii[1]] != 0.)
-	k2 += ns;
+  k2 += ns;
       if (r[ii[2]] != 0.)
-	k3 += ns;
+  k3 += ns;
       m_pF[kface++] = GeoFacet (vv[1] * k3, 0, vv[0] * k2, 0, vv[3] * k1, 0);
     }
   else
@@ -495,25 +494,25 @@ GeoPolyhedron::SetSideFacets (int ii[4], int vv[4],
       k3 = kk[ii[2]];
       k4 = kk[ii[3]];
       m_pF[kface++] =
-	GeoFacet (vv[0] * k1, 0, vv[1] * k2, 0, vv[2] * k3, 0, vv[3] * k4, 0);
+  GeoFacet (vv[0] * k1, 0, vv[1] * k2, 0, vv[2] * k3, 0, vv[3] * k4, 0);
       if (r[ii[0]] != 0.)
-	k1 += ns;
+  k1 += ns;
       if (r[ii[1]] != 0.)
-	k2 += ns;
+  k2 += ns;
       if (r[ii[2]] != 0.)
-	k3 += ns;
+  k3 += ns;
       if (r[ii[3]] != 0.)
-	k4 += ns;
+  k4 += ns;
       m_pF[kface++] =
-	GeoFacet (vv[2] * k4, 0, vv[1] * k3, 0, vv[0] * k2, 0, vv[3] * k1, 0);
+  GeoFacet (vv[2] * k4, 0, vv[1] * k3, 0, vv[0] * k2, 0, vv[3] * k1, 0);
     }
 }
 
 void
 GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
-			      int np1, int np2,
-			      const double *z, double *r,
-			      int nodeVis, int edgeVis)
+            int np1, int np2,
+            const double *z, double *r,
+            int nodeVis, int edgeVis)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::RotateAroundZ                Date:    27.11.96 *
@@ -563,16 +562,16 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
   for (i = i1beg; i <= i2end; i++)
     {
       if (fabs (r[i]) < perMillion)
-	r[i] = 0.;
+  r[i] = 0.;
     }
 
-  j = 0;			// external nodes
+  j = 0;      // external nodes
   for (i = i1beg; i <= i1end; i++)
     {
       j += (r[i] == 0.) ? 1 : nVphi;
     }
 
-  bool ifSide1 = false;		// internal nodes
+  bool ifSide1 = false;    // internal nodes
   bool ifSide2 = false;
 
   if (r[i2beg] != r[i1beg] || z[i2beg] != z[i1beg])
@@ -589,39 +588,39 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
   if (r[i2end] != r[i1end] || z[i2end] != z[i1end])
     {
       if (absNp2 > 1)
-	j += (r[i2end] == 0.) ? 1 : nVphi;
+  j += (r[i2end] == 0.) ? 1 : nVphi;
       ifSide2 = true;
     }
 
   //   C O U N T   F A C E S
 
-  k = ifClosed ? absNp1 * nSphi : (absNp1 - 1) * nSphi;	// external faces
+  k = ifClosed ? absNp1 * nSphi : (absNp1 - 1) * nSphi;  // external faces
 
   if (absNp2 > 1)
-    {				// internal faces
+    {        // internal faces
       for (i = i2beg; i < i2end; i++)
-	{
-	  if (r[i] > 0. || r[i + 1] > 0.)
-	    k += nSphi;
-	}
+  {
+    if (r[i] > 0. || r[i + 1] > 0.)
+      k += nSphi;
+  }
 
       if (ifClosed)
-	{
-	  if (r[i2end] > 0. || r[i2beg] > 0.)
-	    k += nSphi;
-	}
+  {
+    if (r[i2end] > 0. || r[i2beg] > 0.)
+      k += nSphi;
+  }
     }
 
   if (!ifClosed)
-    {				// side faces
+    {        // side faces
       if (ifSide1 && (r[i1beg] > 0. || r[i2beg] > 0.))
-	k += nSphi;
+  k += nSphi;
       if (ifSide2 && (r[i1end] > 0. || r[i2end] > 0.))
-	k += nSphi;
+  k += nSphi;
     }
 
   if (!ifWholeCircle)
-    {				// phi_side faces
+    {        // phi_side faces
       k += ifClosed ? 2 * absNp1 : 2 * (absNp1 - 1);
     }
 
@@ -639,13 +638,13 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
     {
       kk[i] = k;
       if (r[i] == 0.)
-	{
-	  m_pV[k++] = HVPoint3D (0, 0, z[i]);
-	}
+  {
+    m_pV[k++] = Vector3D (0, 0, z[i]);
+  }
       else
-	{
-	  k += nVphi;
-	}
+  {
+    k += nVphi;
+  }
     }
 
   i = i2beg;
@@ -653,13 +652,13 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
     {
       kk[i] = k;
       if (r[i] == 0.)
-	{
-	  m_pV[k++] = HVPoint3D (0, 0, z[i]);
-	}
+  {
+    m_pV[k++] = Vector3D (0, 0, z[i]);
+  }
       else
-	{
-	  k += nVphi;
-	}
+  {
+    k += nVphi;
+  }
     }
   else
     {
@@ -670,28 +669,28 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
     {
       kk[i] = k;
       if (r[i] == 0.)
-	{
-	  m_pV[k++] = HVPoint3D (0, 0, z[i]);
-	}
+  {
+    m_pV[k++] = Vector3D (0, 0, z[i]);
+  }
       else
-	{
-	  k += nVphi;
-	}
+  {
+    k += nVphi;
+  }
     }
 
   if (absNp2 > 1)
     {
       i = i2end;
       if (ifSide2)
-	{
-	  kk[i] = k;
-	  if (r[i] == 0.)
-	    m_pV[k] = HVPoint3D (0, 0, z[i]);
-	}
+  {
+    kk[i] = k;
+    if (r[i] == 0.)
+      m_pV[k] = Vector3D (0, 0, z[i]);
+  }
       else
-	{
-	  kk[i] = kk[i1end];
-	}
+  {
+    kk[i] = kk[i1end];
+  }
     }
 
   double cosPhi, sinPhi;
@@ -702,10 +701,10 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
       cosPhi = cos (phi + j * fac);
       sinPhi = sin (phi + j * fac);
       for (i = i1beg; i <= i2end; i++)
-	{
-	  if (r[i] != 0.)
-	    m_pV[kk[i] + j] = HVPoint3D (r[i] * cosPhi, r[i] * sinPhi, z[i]);
-	}
+  {
+    if (r[i] != 0.)
+      m_pV[kk[i] + j] = Vector3D (r[i] * cosPhi, r[i] * sinPhi, z[i]);
+  }
     }
 
   //   G E N E R A T E   E X T E R N A L   F A C E S
@@ -718,20 +717,20 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
     {
       v1 = v2;
       if (!ifClosed && i == i1end - 1)
-	{
-	  v2 = 1;
-	}
+  {
+    v2 = 1;
+  }
       else
-	{
-	  v2 = (r[i] == r[i + 1] && r[i + 1] == r[i + 2]) ? -1 : nodeVis;
-	}
+  {
+    v2 = (r[i] == r[i + 1] && r[i + 1] == r[i + 2]) ? -1 : nodeVis;
+  }
       RotateEdge (kk[i], kk[i + 1], r[i], r[i + 1], v1, v2,
-		  edgeVis, ifWholeCircle, nSphi, k);
+      edgeVis, ifWholeCircle, nSphi, k);
     }
   if (ifClosed)
     {
       RotateEdge (kk[i1end], kk[i1beg], r[i1end], r[i1beg], nodeVis, nodeVis,
-		  edgeVis, ifWholeCircle, nSphi, k);
+      edgeVis, ifWholeCircle, nSphi, k);
     }
 
   //   G E N E R A T E   I N T E R N A L   F A C E S
@@ -740,24 +739,24 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
     {
       v2 = ifClosed ? nodeVis : 1;
       for (i = i2beg; i < i2end; i++)
-	{
-	  v1 = v2;
-	  if (!ifClosed && i == i2end - 1)
-	    {
-	      v2 = 1;
-	    }
-	  else
-	    {
-	      v2 = (r[i] == r[i + 1] && r[i + 1] == r[i + 2]) ? -1 : nodeVis;
-	    }
-	  RotateEdge (kk[i + 1], kk[i], r[i + 1], r[i], v2, v1,
-		      edgeVis, ifWholeCircle, nSphi, k);
-	}
+  {
+    v1 = v2;
+    if (!ifClosed && i == i2end - 1)
+      {
+        v2 = 1;
+      }
+    else
+      {
+        v2 = (r[i] == r[i + 1] && r[i + 1] == r[i + 2]) ? -1 : nodeVis;
+      }
+    RotateEdge (kk[i + 1], kk[i], r[i + 1], r[i], v2, v1,
+          edgeVis, ifWholeCircle, nSphi, k);
+  }
       if (ifClosed)
-	{
-	  RotateEdge (kk[i2beg], kk[i2end], r[i2beg], r[i2end], nodeVis,
-		      nodeVis, edgeVis, ifWholeCircle, nSphi, k);
-	}
+  {
+    RotateEdge (kk[i2beg], kk[i2end], r[i2beg], r[i2end], nodeVis,
+          nodeVis, edgeVis, ifWholeCircle, nSphi, k);
+  }
     }
 
   //   G E N E R A T E   S I D E   F A C E S
@@ -765,15 +764,15 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
   if (!ifClosed)
     {
       if (ifSide1)
-	{
-	  RotateEdge (kk[i2beg], kk[i1beg], r[i2beg], r[i1beg], 1, 1,
-		      -1, ifWholeCircle, nSphi, k);
-	}
+  {
+    RotateEdge (kk[i2beg], kk[i1beg], r[i2beg], r[i1beg], 1, 1,
+          -1, ifWholeCircle, nSphi, k);
+  }
       if (ifSide2)
-	{
-	  RotateEdge (kk[i1end], kk[i2end], r[i1end], r[i2end], 1, 1,
-		      -1, ifWholeCircle, nSphi, k);
-	}
+  {
+    RotateEdge (kk[i1end], kk[i2end], r[i1end], r[i2end], 1, 1,
+          -1, ifWholeCircle, nSphi, k);
+  }
     }
 
   //   G E N E R A T E   S I D E   F A C E S  for the case of incomplete circle
@@ -784,35 +783,35 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
       int ii[4], vv[4];
 
       if (ifClosed)
-	{
-	  for (i = i1beg; i <= i1end; i++)
-	    {
-	      ii[0] = i;
-	      ii[3] = (i == i1end) ? i1beg : i + 1;
-	      ii[1] = (absNp2 == 1) ? i2beg : ii[0] + absNp1;
-	      ii[2] = (absNp2 == 1) ? i2beg : ii[3] + absNp1;
-	      vv[0] = -1;
-	      vv[1] = 1;
-	      vv[2] = -1;
-	      vv[3] = 1;
-	      SetSideFacets (ii, vv, kk, r, dphi, nSphi, k);
-	    }
-	}
+  {
+    for (i = i1beg; i <= i1end; i++)
+      {
+        ii[0] = i;
+        ii[3] = (i == i1end) ? i1beg : i + 1;
+        ii[1] = (absNp2 == 1) ? i2beg : ii[0] + absNp1;
+        ii[2] = (absNp2 == 1) ? i2beg : ii[3] + absNp1;
+        vv[0] = -1;
+        vv[1] = 1;
+        vv[2] = -1;
+        vv[3] = 1;
+        SetSideFacets (ii, vv, kk, r, dphi, nSphi, k);
+      }
+  }
       else
-	{
-	  for (i = i1beg; i < i1end; i++)
-	    {
-	      ii[0] = i;
-	      ii[3] = i + 1;
-	      ii[1] = (absNp2 == 1) ? i2beg : ii[0] + absNp1;
-	      ii[2] = (absNp2 == 1) ? i2beg : ii[3] + absNp1;
-	      vv[0] = (i == i1beg) ? 1 : -1;
-	      vv[1] = 1;
-	      vv[2] = (i == i1end - 1) ? 1 : -1;
-	      vv[3] = 1;
-	      SetSideFacets (ii, vv, kk, r, dphi, nSphi, k);
-	    }
-	}
+  {
+    for (i = i1beg; i < i1end; i++)
+      {
+        ii[0] = i;
+        ii[3] = i + 1;
+        ii[1] = (absNp2 == 1) ? i2beg : ii[0] + absNp1;
+        ii[2] = (absNp2 == 1) ? i2beg : ii[3] + absNp1;
+        vv[0] = (i == i1beg) ? 1 : -1;
+        vv[1] = 1;
+        vv[2] = (i == i1end - 1) ? 1 : -1;
+        vv[3] = 1;
+        SetSideFacets (ii, vv, kk, r, dphi, nSphi, k);
+      }
+  }
     }
 
   delete[]kk;
@@ -820,9 +819,9 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
   if (k - 1 != m_nface)
     {
       std::cerr
-	<< "Polyhedron::RotateAroundZ: number of generated faces ("
-	<< k - 1 << ") is not equal to the number of allocated faces ("
-	<< m_nface << ")" << std::endl;
+  << "Polyhedron::RotateAroundZ: number of generated faces ("
+  << k - 1 << ") is not equal to the number of allocated faces ("
+  << m_nface << ")" << std::endl;
     }
 }
 
@@ -876,89 +875,89 @@ GeoPolyhedron::SetReferences ()
     {
       nedge = (m_pF[iface].m_edge[3].v == 0) ? 3 : 4;
       for (iedge = 0; iedge < nedge; iedge++)
-	{
-	  i1 = iedge;
-	  i2 = (iedge < nedge - 1) ? iedge + 1 : 0;
-	  i1 = iabs (m_pF[iface].m_edge[i1].v);
-	  i2 = iabs (m_pF[iface].m_edge[i2].v);
-	  k1 = (i1 < i2) ? i1 : i2;	// k1 = ::min(i1,i2);
-	  k2 = (i1 > i2) ? i1 : i2;	// k2 = ::max(i1,i2);
+  {
+    i1 = iedge;
+    i2 = (iedge < nedge - 1) ? iedge + 1 : 0;
+    i1 = iabs (m_pF[iface].m_edge[i1].v);
+    i2 = iabs (m_pF[iface].m_edge[i2].v);
+    k1 = (i1 < i2) ? i1 : i2;  // k1 = ::min(i1,i2);
+    k2 = (i1 > i2) ? i1 : i2;  // k2 = ::max(i1,i2);
 
-	  // check head of the List corresponding to k1
-	  cur = headList[k1];
-	  if (cur == 0)
-	    {
-	      headList[k1] = freeList;
-	      freeList = freeList->next;
-	      cur = headList[k1];
-	      cur->next = 0;
-	      cur->v2 = k2;
-	      cur->iface = iface;
-	      cur->iedge = iedge;
-	      continue;
-	    }
+    // check head of the List corresponding to k1
+    cur = headList[k1];
+    if (cur == 0)
+      {
+        headList[k1] = freeList;
+        freeList = freeList->next;
+        cur = headList[k1];
+        cur->next = 0;
+        cur->v2 = k2;
+        cur->iface = iface;
+        cur->iedge = iedge;
+        continue;
+      }
 
-	  if (cur->v2 == k2)
-	    {
-	      headList[k1] = cur->next;
-	      cur->next = freeList;
-	      freeList = cur;
-	      m_pF[iface].m_edge[iedge].f = cur->iface;
-	      m_pF[cur->iface].m_edge[cur->iedge].f = iface;
-	      i1 = (m_pF[iface].m_edge[iedge].v < 0) ? -1 : 1;
-	      i2 = (m_pF[cur->iface].m_edge[cur->iedge].v < 0) ? -1 : 1;
-	      if (i1 != i2)
-		{
-		  std::cerr
-		    << "Polyhedron::SetReferences: different edge visibility "
-		    << iface << "/" << iedge << "/"
-		    << m_pF[iface].m_edge[iedge].v << " and "
-		    << cur->iface << "/" << cur->iedge << "/"
-		    << m_pF[cur->iface].m_edge[cur->iedge].v << std::endl;
-		}
-	      continue;
-	    }
+    if (cur->v2 == k2)
+      {
+        headList[k1] = cur->next;
+        cur->next = freeList;
+        freeList = cur;
+        m_pF[iface].m_edge[iedge].f = cur->iface;
+        m_pF[cur->iface].m_edge[cur->iedge].f = iface;
+        i1 = (m_pF[iface].m_edge[iedge].v < 0) ? -1 : 1;
+        i2 = (m_pF[cur->iface].m_edge[cur->iedge].v < 0) ? -1 : 1;
+        if (i1 != i2)
+    {
+      std::cerr
+        << "Polyhedron::SetReferences: different edge visibility "
+        << iface << "/" << iedge << "/"
+        << m_pF[iface].m_edge[iedge].v << " and "
+        << cur->iface << "/" << cur->iedge << "/"
+        << m_pF[cur->iface].m_edge[cur->iedge].v << std::endl;
+    }
+        continue;
+      }
 
-	  // check List itself
-	  for (;;)
-	    {
-	      prev = cur;
-	      cur = prev->next;
-	      if (cur == 0)
-		{
-		  prev->next = freeList;
-		  freeList = freeList->next;
-		  cur = prev->next;
-		  cur->next = 0;
-		  cur->v2 = k2;
-		  cur->iface = iface;
-		  cur->iedge = iedge;
-		  break;
-		}
+    // check List itself
+    for (;;)
+      {
+        prev = cur;
+        cur = prev->next;
+        if (cur == 0)
+    {
+      prev->next = freeList;
+      freeList = freeList->next;
+      cur = prev->next;
+      cur->next = 0;
+      cur->v2 = k2;
+      cur->iface = iface;
+      cur->iedge = iedge;
+      break;
+    }
 
-	      if (cur->v2 == k2)
-		{
-		  prev->next = cur->next;
-		  cur->next = freeList;
-		  freeList = cur;
-		  m_pF[iface].m_edge[iedge].f = cur->iface;
-		  m_pF[cur->iface].m_edge[cur->iedge].f = iface;
-		  i1 = (m_pF[iface].m_edge[iedge].v < 0) ? -1 : 1;
-		  i2 = (m_pF[cur->iface].m_edge[cur->iedge].v < 0) ? -1 : 1;
-		  if (i1 != i2)
-		    {
-		      std::cerr
-			<<
-			"Polyhedron::SetReferences: different edge visibility "
-			<< iface << "/" << iedge << "/" << m_pF[iface].
-			m_edge[iedge].v << " and " << cur->iface << "/" << cur->
-			iedge << "/" << m_pF[cur->iface].m_edge[cur->iedge].
-			v << std::endl;
-		    }
-		  break;
-		}
-	    }
-	}
+        if (cur->v2 == k2)
+    {
+      prev->next = cur->next;
+      cur->next = freeList;
+      freeList = cur;
+      m_pF[iface].m_edge[iedge].f = cur->iface;
+      m_pF[cur->iface].m_edge[cur->iedge].f = iface;
+      i1 = (m_pF[iface].m_edge[iedge].v < 0) ? -1 : 1;
+      i2 = (m_pF[cur->iface].m_edge[cur->iedge].v < 0) ? -1 : 1;
+      if (i1 != i2)
+        {
+          std::cerr
+      <<
+      "Polyhedron::SetReferences: different edge visibility "
+      << iface << "/" << iedge << "/" << m_pF[iface].
+      m_edge[iedge].v << " and " << cur->iface << "/" << cur->
+      iedge << "/" << m_pF[cur->iface].m_edge[cur->iedge].
+      v << std::endl;
+        }
+      break;
+    }
+      }
+  }
     }
 
   //  C H E C K   T H A T   A L L   L I S T S   A R E   E M P T Y
@@ -966,11 +965,11 @@ GeoPolyhedron::SetReferences ()
   for (i = 0; i < m_nvert; i++)
     {
       if (headList[i] != 0)
-	{
-	  std::cerr
-	    << "Polyhedron::SetReferences: List " << i << " is not empty"
-	    << std::endl;
-	}
+  {
+    std::cerr
+      << "Polyhedron::SetReferences: List " << i << " is not empty"
+      << std::endl;
+  }
     }
 
   //   F R E E   M E M O R Y
@@ -997,22 +996,22 @@ GeoPolyhedron::InvertFacets ()
     {
       nnode = (m_pF[i].m_edge[3].v == 0) ? 3 : 4;
       for (k = 0; k < nnode; k++)
-	{
-	  v[k] = (k + 1 == nnode) ? m_pF[i].m_edge[0].v : m_pF[i].m_edge[k + 1].v;
-	  if (v[k] * m_pF[i].m_edge[k].v < 0)
-	    v[k] = -v[k];
-	  f[k] = m_pF[i].m_edge[k].f;
-	}
+  {
+    v[k] = (k + 1 == nnode) ? m_pF[i].m_edge[0].v : m_pF[i].m_edge[k + 1].v;
+    if (v[k] * m_pF[i].m_edge[k].v < 0)
+      v[k] = -v[k];
+    f[k] = m_pF[i].m_edge[k].f;
+  }
       for (k = 0; k < nnode; k++)
-	{
-	  m_pF[i].m_edge[nnode - 1 - k].v = v[k];
-	  m_pF[i].m_edge[nnode - 1 - k].f = f[k];
-	}
+  {
+    m_pF[i].m_edge[nnode - 1 - k].v = v[k];
+    m_pF[i].m_edge[nnode - 1 - k].f = f[k];
+  }
     }
 }
 
-GeoPolyhedron & GeoPolyhedron::Transform (const HVRotation & rotation,
-					  const HVVector3D & translation)
+GeoPolyhedron & GeoPolyhedron::Transform (const RotationMatrix3D& rotation,
+            const Vector3D & translation)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::Transform                    Date:    01.12.99  *
@@ -1025,18 +1024,18 @@ GeoPolyhedron & GeoPolyhedron::Transform (const HVRotation & rotation,
   if (m_nvert > 0)
     {
       for (int i = 1; i <= m_nvert; i++)
-	{
-	  m_pV[i] = rotation * m_pV[i] + translation;
-	}
+  {
+    m_pV[i] = rotation * m_pV[i] + translation;
+  }
 
       //  C H E C K   D E T E R M I N A N T   A N D
       //  I N V E R T   F A C E T S   I F   I T   I S   N E G A T I V E
 
-      HVVector3D x = rotation * HVVector3D (1, 0, 0);
-      HVVector3D y = rotation * HVVector3D (0, 1, 0);
-      HVVector3D z = rotation * HVVector3D (0, 0, 1);
+      Vector3D x = rotation * Vector3D (1, 0, 0);
+      Vector3D y = rotation * Vector3D (0, 1, 0);
+      Vector3D z = rotation * Vector3D (0, 0, 1);
       if ((x.cross (y)).dot (z) < 0)
-	InvertFacets ();
+  InvertFacets ();
     }
   return *this;
 }
@@ -1070,17 +1069,17 @@ bool GeoPolyhedron::GetNextVertexIndex (int &index, int &edgeFlag) const
     {
       iQVertex = 0;
       if (++iFace > m_nface)
-	iFace = 1;
-      return false;		// Last Edge
+  iFace = 1;
+      return false;    // Last Edge
     }
   else
     {
       ++iQVertex;
-      return true;		// not Last Edge
+      return true;    // not Last Edge
     }
 }
 
-HVPoint3D GeoPolyhedron::GetVertex (int index) const
+Vector3D GeoPolyhedron::GetVertex (int index) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetVertex                   Date:    03.09.96  *
@@ -1093,15 +1092,15 @@ HVPoint3D GeoPolyhedron::GetVertex (int index) const
   if (index <= 0 || index > m_nvert)
     {
       std::cerr
-	<< "GeoPolyhedron::GetVertex: irrelevant index " << index
-	<< std::endl;
-      return HVPoint3D ();
+  << "GeoPolyhedron::GetVertex: irrelevant index " << index
+  << std::endl;
+      return Vector3D ();
     }
   return m_pV[index];
 }
 
 bool
-GeoPolyhedron::GetNextVertex (HVPoint3D & vertex, int &edgeFlag) const
+GeoPolyhedron::GetNextVertex (Vector3D & vertex, int &edgeFlag) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextVertex               Date:    22.07.96  *
@@ -1120,8 +1119,8 @@ GeoPolyhedron::GetNextVertex (HVPoint3D & vertex, int &edgeFlag) const
 }
 
 bool
-  GeoPolyhedron::GetNextVertex (HVPoint3D & vertex, int &edgeFlag,
-				HVNormal3D & normal) const
+  GeoPolyhedron::GetNextVertex (Vector3D & vertex, int &edgeFlag,
+        Vector3D & normal) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextVertex               Date:    26.11.99  *
@@ -1137,7 +1136,7 @@ bool
   static int iNode = 0;
 
   if (m_nface == 0)
-    return false;		// empty polyhedron
+    return false;    // empty polyhedron
 
   int k = m_pF[iFace].m_edge[iNode].v;
   if (k > 0)
@@ -1155,19 +1154,19 @@ bool
     {
       iNode = 0;
       if (++iFace > m_nface)
-	iFace = 1;
-      return false;		// last node
+  iFace = 1;
+      return false;    // last node
     }
   else
     {
       ++iNode;
-      return true;		// not last node
+      return true;    // not last node
     }
 }
 
 bool
   GeoPolyhedron::GetNextEdgeIndeces (int &i1, int &i2, int &edgeFlag,
-				     int &iface1, int &iface2) const
+             int &iface1, int &iface2) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextEdgeIndeces          Date:    30.09.96  *
@@ -1189,9 +1188,9 @@ bool
       k2 = m_pF[m_nface].m_edge[0].v;
       k1 = m_pF[m_nface].m_edge[3].v;
       if (k1 == 0)
-	k1 = m_pF[m_nface].m_edge[2].v;
+  k1 = m_pF[m_nface].m_edge[2].v;
       if (iabs (k1) > iabs (k2))
-	iOrder = -1;
+  iOrder = -1;
     }
 
   do
@@ -1202,16 +1201,16 @@ bool
       kface1 = iFace;
       kface2 = m_pF[iFace].m_edge[iQVertex].f;
       if (iQVertex >= 3 || m_pF[iFace].m_edge[iQVertex + 1].v == 0)
-	{
-	  iQVertex = 0;
-	  k2 = iabs (m_pF[iFace].m_edge[iQVertex].v);
-	  iFace++;
-	}
+  {
+    iQVertex = 0;
+    k2 = iabs (m_pF[iFace].m_edge[iQVertex].v);
+    iFace++;
+  }
       else
-	{
-	  iQVertex++;
-	  k2 = iabs (m_pF[iFace].m_edge[iQVertex].v);
-	}
+  {
+    iQVertex++;
+    k2 = iabs (m_pF[iFace].m_edge[iQVertex].v);
+  }
     }
   while (iOrder * k1 > iOrder * k2);
 
@@ -1250,8 +1249,8 @@ GeoPolyhedron::GetNextEdgeIndeces (int &i1, int &i2, int &edgeFlag) const
 }
 
 bool
-  GeoPolyhedron::GetNextEdge (HVPoint3D & p1,
-			      HVPoint3D & p2, int &edgeFlag) const
+  GeoPolyhedron::GetNextEdge (Vector3D & p1,
+            Vector3D & p2, int &edgeFlag) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextEdge                 Date:    30.09.96  *
@@ -1270,8 +1269,8 @@ bool
 }
 
 bool
-  GeoPolyhedron::GetNextEdge (HVPoint3D & p1, HVPoint3D & p2,
-			      int &edgeFlag, int &iface1, int &iface2) const
+  GeoPolyhedron::GetNextEdge (Vector3D & p1, Vector3D & p2,
+            int &edgeFlag, int &iface1, int &iface2) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextEdge                 Date:    17.11.99  *
@@ -1292,7 +1291,7 @@ bool
 
 void
 GeoPolyhedron::GetFacet (int iFace, int &n, int *iNodes,
-			 int *edgeFlags, int *iFaces) const
+       int *edgeFlags, int *iFaces) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetFacet                    Date:    15.12.99  *
@@ -1305,39 +1304,39 @@ GeoPolyhedron::GetFacet (int iFace, int &n, int *iNodes,
   if (iFace < 1 || iFace > m_nface)
     {
       std::cerr
-	<< "GeoPolyhedron::GetFacet: irrelevant index " << iFace << std::endl;
+  << "GeoPolyhedron::GetFacet: irrelevant index " << iFace << std::endl;
       n = 0;
     }
   else
     {
       int i, k;
       for (i = 0; i < 4; i++)
-	{
-	  k = m_pF[iFace].m_edge[i].v;
-	  if (k == 0)
-	    break;
-	  if (iFaces != 0)
-	    iFaces[i] = m_pF[iFace].m_edge[i].f;
-	  if (k > 0)
-	    {
-	      iNodes[i] = k;
-	      if (edgeFlags != 0)
-		edgeFlags[i] = 1;
-	    }
-	  else
-	    {
-	      iNodes[i] = -k;
-	      if (edgeFlags != 0)
-		edgeFlags[i] = -1;
-	    }
-	}
+  {
+    k = m_pF[iFace].m_edge[i].v;
+    if (k == 0)
+      break;
+    if (iFaces != 0)
+      iFaces[i] = m_pF[iFace].m_edge[i].f;
+    if (k > 0)
+      {
+        iNodes[i] = k;
+        if (edgeFlags != 0)
+    edgeFlags[i] = 1;
+      }
+    else
+      {
+        iNodes[i] = -k;
+        if (edgeFlags != 0)
+    edgeFlags[i] = -1;
+      }
+  }
       n = i;
     }
 }
 
 void
-GeoPolyhedron::GetFacet (int index, int &n, HVPoint3D * nodes,
-			 int *edgeFlags, HVNormal3D * normals) const
+GeoPolyhedron::GetFacet (int index, int &n, Vector3D * nodes,
+       int *edgeFlags, Vector3D * normals) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetFacet                    Date:    17.11.99  *
@@ -1352,17 +1351,17 @@ GeoPolyhedron::GetFacet (int index, int &n, HVPoint3D * nodes,
   if (n != 0)
     {
       for (int i = 0; i < 4; i++)
-	{
-	  nodes[i] = m_pV[iNodes[i]];
-	  if (normals != 0)
-	    normals[i] = FindNodeNormal (index, iNodes[i]);
-	}
+  {
+    nodes[i] = m_pV[iNodes[i]];
+    if (normals != 0)
+      normals[i] = FindNodeNormal (index, iNodes[i]);
+  }
     }
 }
 
 bool
-  GeoPolyhedron::GetNextFacet (int &n, HVPoint3D * nodes,
-			       int *edgeFlags, HVNormal3D * normals) const
+  GeoPolyhedron::GetNextFacet (int &n, Vector3D * nodes,
+             int *edgeFlags, Vector3D * normals) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextFacet                Date:    19.11.99  *
@@ -1399,7 +1398,7 @@ bool
     }
 }
 
-HVNormal3D GeoPolyhedron::GetNormal (int iFace) const
+Vector3D GeoPolyhedron::GetNormal (int iFace) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNormal                    Date:    19.11.99 *
@@ -1412,9 +1411,9 @@ HVNormal3D GeoPolyhedron::GetNormal (int iFace) const
   if (iFace < 1 || iFace > m_nface)
     {
       std::cerr
-	<< "GeoPolyhedron::GetNormal: irrelevant index " << iFace
-	<< std::endl;
-      return HVNormal3D ();
+  << "GeoPolyhedron::GetNormal: irrelevant index " << iFace
+  << std::endl;
+      return Vector3D ();
     }
 
   int
@@ -1434,7 +1433,7 @@ HVNormal3D GeoPolyhedron::GetNormal (int iFace) const
   return (m_pV[i2] - m_pV[i0]).cross (m_pV[i3] - m_pV[i1]);
 }
 
-HVNormal3D GeoPolyhedron::GetUnitNormal (int iFace) const
+Vector3D GeoPolyhedron::GetUnitNormal (int iFace) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNormal                    Date:    19.11.99 *
@@ -1447,9 +1446,9 @@ HVNormal3D GeoPolyhedron::GetUnitNormal (int iFace) const
   if (iFace < 1 || iFace > m_nface)
     {
       std::cerr
-	<< "GeoPolyhedron::GetUnitNormal: irrelevant index " << iFace
-	<< std::endl;
-      return HVNormal3D ();
+  << "GeoPolyhedron::GetUnitNormal: irrelevant index " << iFace
+  << std::endl;
+      return Vector3D ();
     }
 
   int
@@ -1466,14 +1465,13 @@ HVNormal3D GeoPolyhedron::GetUnitNormal (int iFace) const
     iabs (m_pF[iFace].m_edge[3].v);
   if (i3 == 0)
     i3 = i0;
-  HVNormal3D
+  Vector3D
     nm = (m_pV[i2] - m_pV[i0]).
     cross (m_pV[i3] - m_pV[i1]);
-  nm.setMag (1.0);
-  return nm;
+  return nm.normalized();
 }
 
-bool GeoPolyhedron::GetNextNormal (HVNormal3D & normal) const
+bool GeoPolyhedron::GetNextNormal (Vector3D & normal) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextNormal               Date:    22.07.96  *
@@ -1499,7 +1497,7 @@ bool GeoPolyhedron::GetNextNormal (HVNormal3D & normal) const
     }
 }
 
-bool GeoPolyhedron::GetNextUnitNormal (HVNormal3D & normal) const
+bool GeoPolyhedron::GetNextUnitNormal (Vector3D & normal) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextUnitNormal           Date:    16.09.96  *
@@ -1513,7 +1511,7 @@ bool GeoPolyhedron::GetNextUnitNormal (HVNormal3D & normal) const
   bool
     rep =
     GetNextNormal (normal);
-  normal.setMag (1.0);
+  normal = normal.normalized();
   return rep;
 }
 
@@ -1536,8 +1534,8 @@ GeoPolyhedron::GetSurfaceArea () const
       int i2 = iabs (m_pF[iFace].m_edge[2].v);
       int i3 = iabs (m_pF[iFace].m_edge[3].v);
       if (i3 == 0)
-	i3 = i0;
-      s += ((m_pV[i2] - m_pV[i0]).cross (m_pV[i3] - m_pV[i1])).mag ();
+  i3 = i0;
+      s += ((m_pV[i2] - m_pV[i0]).cross (m_pV[i3] - m_pV[i1])).norm();
     }
   return s / 2.;
 }
@@ -1560,23 +1558,23 @@ GeoPolyhedron::GetVolume () const
       int i1 = iabs (m_pF[iFace].m_edge[1].v);
       int i2 = iabs (m_pF[iFace].m_edge[2].v);
       int i3 = iabs (m_pF[iFace].m_edge[3].v);
-      HVPoint3D g;
+      Vector3D g;
       if (i3 == 0)
-	{
-	  i3 = i0;
-	  g = (m_pV[i0] + m_pV[i1] + m_pV[i2]) * (1.0f / 3.0f);
-	}
+  {
+    i3 = i0;
+    g = (m_pV[i0] + m_pV[i1] + m_pV[i2]) * (1.0f / 3.0f);
+  }
       else
-	{
-	  g = (m_pV[i0] + m_pV[i1] + m_pV[i2] + m_pV[i3]) * 0.25f;
-	}
+  {
+    g = (m_pV[i0] + m_pV[i1] + m_pV[i2] + m_pV[i3]) * 0.25f;
+  }
       v += ((m_pV[i2] - m_pV[i0]).cross (m_pV[i3] - m_pV[i1])).dot (g);
     }
   return v * (1./6);
 }
 
 GeoPolyhedronTrd2::GeoPolyhedronTrd2 (double Dx1, double Dx2,
-				      double Dy1, double Dy2, double Dz)
+              double Dy1, double Dy2, double Dz)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedronTrd2                           Date:    22.07.96 *
@@ -1594,14 +1592,14 @@ GeoPolyhedronTrd2::GeoPolyhedronTrd2 (double Dx1, double Dx2,
 {
   AllocateMemory (8, 6);
 
-  m_pV[1] = HVPoint3D (-Dx1, -Dy1, -Dz);
-  m_pV[2] = HVPoint3D (Dx1, -Dy1, -Dz);
-  m_pV[3] = HVPoint3D (Dx1, Dy1, -Dz);
-  m_pV[4] = HVPoint3D (-Dx1, Dy1, -Dz);
-  m_pV[5] = HVPoint3D (-Dx2, -Dy2, Dz);
-  m_pV[6] = HVPoint3D (Dx2, -Dy2, Dz);
-  m_pV[7] = HVPoint3D (Dx2, Dy2, Dz);
-  m_pV[8] = HVPoint3D (-Dx2, Dy2, Dz);
+  m_pV[1] = Vector3D (-Dx1, -Dy1, -Dz);
+  m_pV[2] = Vector3D (Dx1, -Dy1, -Dz);
+  m_pV[3] = Vector3D (Dx1, Dy1, -Dz);
+  m_pV[4] = Vector3D (-Dx1, Dy1, -Dz);
+  m_pV[5] = Vector3D (-Dx2, -Dy2, Dz);
+  m_pV[6] = Vector3D (Dx2, -Dy2, Dz);
+  m_pV[7] = Vector3D (Dx2, Dy2, Dz);
+  m_pV[8] = Vector3D (-Dx2, Dy2, Dz);
 
   CreatePrism ();
 }
@@ -1611,7 +1609,7 @@ GeoPolyhedronTrd2::~GeoPolyhedronTrd2 ()
 }
 
 GeoPolyhedronTrd1::GeoPolyhedronTrd1 (double Dx1, double Dx2,
-				      double Dy, double Dz):
+              double Dy, double Dz):
 GeoPolyhedronTrd2 (Dx1, Dx2, Dy, Dy, Dz)
 {
 }
@@ -1630,14 +1628,14 @@ GeoPolyhedronBox::~GeoPolyhedronBox ()
 }
 
 GeoPolyhedronTrap::GeoPolyhedronTrap (double Dz,
-				      double Theta,
-				      double Phi,
-				      double Dy1,
-				      double Dx1,
-				      double Dx2,
-				      double Alp1,
-				      double Dy2,
-				      double Dx3, double Dx4, double Alp2)
+              double Theta,
+              double Phi,
+              double Dy1,
+              double Dx1,
+              double Dx2,
+              double Alp1,
+              double Dy2,
+              double Dx3, double Dx4, double Alp2)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedronTrap                           Date:    20.11.96 *
@@ -1669,17 +1667,17 @@ GeoPolyhedronTrap::GeoPolyhedronTrap (double Dz,
   AllocateMemory (8, 6);
 
   m_pV[1] =
-    HVPoint3D (-DzTthetaCphi - Dy1Talp1 - Dx1, -DzTthetaSphi - Dy1, -Dz);
+    Vector3D (-DzTthetaCphi - Dy1Talp1 - Dx1, -DzTthetaSphi - Dy1, -Dz);
   m_pV[2] =
-    HVPoint3D (-DzTthetaCphi - Dy1Talp1 + Dx1, -DzTthetaSphi - Dy1, -Dz);
+    Vector3D (-DzTthetaCphi - Dy1Talp1 + Dx1, -DzTthetaSphi - Dy1, -Dz);
   m_pV[3] =
-    HVPoint3D (-DzTthetaCphi + Dy1Talp1 + Dx2, -DzTthetaSphi + Dy1, -Dz);
+    Vector3D (-DzTthetaCphi + Dy1Talp1 + Dx2, -DzTthetaSphi + Dy1, -Dz);
   m_pV[4] =
-    HVPoint3D (-DzTthetaCphi + Dy1Talp1 - Dx2, -DzTthetaSphi + Dy1, -Dz);
-  m_pV[5] = HVPoint3D (DzTthetaCphi - Dy2Talp2 - Dx3, DzTthetaSphi - Dy2, Dz);
-  m_pV[6] = HVPoint3D (DzTthetaCphi - Dy2Talp2 + Dx3, DzTthetaSphi - Dy2, Dz);
-  m_pV[7] = HVPoint3D (DzTthetaCphi + Dy2Talp2 + Dx4, DzTthetaSphi + Dy2, Dz);
-  m_pV[8] = HVPoint3D (DzTthetaCphi + Dy2Talp2 - Dx4, DzTthetaSphi + Dy2, Dz);
+    Vector3D (-DzTthetaCphi + Dy1Talp1 - Dx2, -DzTthetaSphi + Dy1, -Dz);
+  m_pV[5] = Vector3D (DzTthetaCphi - Dy2Talp2 - Dx3, DzTthetaSphi - Dy2, Dz);
+  m_pV[6] = Vector3D (DzTthetaCphi - Dy2Talp2 + Dx3, DzTthetaSphi - Dy2, Dz);
+  m_pV[7] = Vector3D (DzTthetaCphi + Dy2Talp2 + Dx4, DzTthetaSphi + Dy2, Dz);
+  m_pV[8] = Vector3D (DzTthetaCphi + Dy2Talp2 - Dx4, DzTthetaSphi + Dy2, Dz);
 
   CreatePrism ();
 }
@@ -1689,7 +1687,7 @@ GeoPolyhedronTrap::~GeoPolyhedronTrap ()
 }
 
 GeoPolyhedronPara::GeoPolyhedronPara (double Dx, double Dy, double Dz,
-				      double Alpha, double Theta, double Phi):
+              double Alpha, double Theta, double Phi):
 GeoPolyhedronTrap (Dz, Theta, Phi, Dy, Dx, Dx, Alpha, Dy, Dx, Dx, Alpha)
 {
 }
@@ -1699,10 +1697,10 @@ GeoPolyhedronPara::~GeoPolyhedronPara ()
 }
 
 GeoPolyhedronCons::GeoPolyhedronCons (double Rmn1,
-				      double Rmx1,
-				      double Rmn2,
-				      double Rmx2,
-				      double Dz, double Phi1, double Dphi)
+              double Rmx1,
+              double Rmn2,
+              double Rmx2,
+              double Dz, double Phi1, double Dphi)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedronCons::GeoPolyhedronCons        Date:    15.12.96 *
@@ -1759,16 +1757,16 @@ GeoPolyhedronCons::GeoPolyhedronCons (double Rmn1,
     {
       std::cerr << "GeoPolyhedronCone(s)/Tube(s): error in input parameters";
       if ((k & 1) != 0)
-	std::cerr << " (radiuses)";
+  std::cerr << " (radiuses)";
       if ((k & 2) != 0)
-	std::cerr << " (half-length)";
+  std::cerr << " (half-length)";
       if ((k & 4) != 0)
-	std::cerr << " (angles)";
+  std::cerr << " (angles)";
       std::cerr << std::endl;
       std::cerr << " Rmn1=" << Rmn1 << " Rmx1=" << Rmx1;
       std::cerr << " Rmn2=" << Rmn2 << " Rmx2=" << Rmx2;
       std::cerr << " Dz=" << Dz << " Phi1=" << Phi1 << " Dphi=" << Dphi
-	<< std::endl;
+  << std::endl;
       return;
     }
 
@@ -1795,7 +1793,7 @@ GeoPolyhedronCons::~GeoPolyhedronCons ()
 }
 
 GeoPolyhedronCone::GeoPolyhedronCone (double Rmn1, double Rmx1,
-				      double Rmn2, double Rmx2, double Dz):
+              double Rmn2, double Rmx2, double Dz):
 GeoPolyhedronCons (Rmn1, Rmx1, Rmn2, Rmx2, Dz, 0 * deg, 360 * deg)
 {
 }
@@ -1805,7 +1803,7 @@ GeoPolyhedronCone::~GeoPolyhedronCone ()
 }
 
 GeoPolyhedronTubs::GeoPolyhedronTubs (double Rmin, double Rmax,
-				      double Dz, double Phi1, double Dphi):
+              double Dz, double Phi1, double Dphi):
 GeoPolyhedronCons (Rmin, Rmax, Rmin, Rmax, Dz, Phi1, Dphi)
 {
 }
@@ -1824,11 +1822,11 @@ GeoPolyhedronTube::~GeoPolyhedronTube ()
 }
 
 GeoPolyhedronPgon::GeoPolyhedronPgon (double phi,
-				      double dphi,
-				      int npdv,
-				      int nz,
-				      const double *z,
-				      const double *rmin, const double *rmax)
+              double dphi,
+              int npdv,
+              int nz,
+              const double *z,
+              const double *rmin, const double *rmax)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedronPgon                           Date:    09.12.96 *
@@ -1851,23 +1849,23 @@ GeoPolyhedronPgon::GeoPolyhedronPgon (double phi,
   if (dphi <= 0. || dphi > 2 * M_PI)
     {
       std::cerr
-	<< "GeoPolyhedronPgon/Pcon: wrong delta phi = " << dphi << std::endl;
+  << "GeoPolyhedronPgon/Pcon: wrong delta phi = " << dphi << std::endl;
       return;
     }
 
   if (nz < 2)
     {
       std::cerr
-	<< "GeoPolyhedronPgon/Pcon: number of z-planes less than two = " << nz
-	<< std::endl;
+  << "GeoPolyhedronPgon/Pcon: number of z-planes less than two = " << nz
+  << std::endl;
       return;
     }
 
   if (npdv < 0)
     {
       std::cerr
-	<< "GeoPolyhedronPgon/Pcon: error in number of phi-steps =" << npdv
-	<< std::endl;
+  << "GeoPolyhedronPgon/Pcon: error in number of phi-steps =" << npdv
+  << std::endl;
       return;
     }
 
@@ -1875,12 +1873,12 @@ GeoPolyhedronPgon::GeoPolyhedronPgon (double phi,
   for (i = 0; i < nz; i++)
     {
       if (rmin[i] < 0. || rmax[i] < 0. || rmin[i] > rmax[i])
-	{
-	  std::cerr
-	    << "GeoPolyhedronPgon: error in radiuses rmin[" << i << "]="
-	    << rmin[i] << " rmax[" << i << "]=" << rmax[i] << std::endl;
-	  return;
-	}
+  {
+    std::cerr
+      << "GeoPolyhedronPgon: error in radiuses rmin[" << i << "]="
+      << rmin[i] << " rmax[" << i << "]=" << rmax[i] << std::endl;
+    return;
+  }
     }
 
   //   P R E P A R E   T W O   P O L Y L I N E S
@@ -1892,22 +1890,22 @@ GeoPolyhedronPgon::GeoPolyhedronPgon (double phi,
   if (z[0] > z[nz - 1])
     {
       for (i = 0; i < nz; i++)
-	{
-	  zz[i] = z[i];
-	  rr[i] = rmax[i];
-	  zz[i + nz] = z[i];
-	  rr[i + nz] = rmin[i];
-	}
+  {
+    zz[i] = z[i];
+    rr[i] = rmax[i];
+    zz[i + nz] = z[i];
+    rr[i + nz] = rmin[i];
+  }
     }
   else
     {
       for (i = 0; i < nz; i++)
-	{
-	  zz[i] = z[nz - i - 1];
-	  rr[i] = rmax[nz - i - 1];
-	  zz[i + nz] = z[nz - i - 1];
-	  rr[i + nz] = rmin[nz - i - 1];
-	}
+  {
+    zz[i] = z[nz - i - 1];
+    rr[i] = rmax[nz - i - 1];
+    zz[i + nz] = z[nz - i - 1];
+    rr[i + nz] = rmin[nz - i - 1];
+  }
     }
 
   //   R O T A T E    P O L Y L I N E S
@@ -1924,8 +1922,8 @@ GeoPolyhedronPgon::~GeoPolyhedronPgon ()
 }
 
 GeoPolyhedronPcon::GeoPolyhedronPcon (double phi, double dphi, int nz,
-				      const double *z,
-				      const double *rmin, const double *rmax):
+              const double *z,
+              const double *rmin, const double *rmax):
 GeoPolyhedronPgon (phi, dphi, 0, nz, z, rmin, rmax)
 {
 }
@@ -1935,8 +1933,8 @@ GeoPolyhedronPcon::~GeoPolyhedronPcon ()
 }
 
 GeoPolyhedronSphere::GeoPolyhedronSphere (double rmin, double rmax,
-					  double phi, double dphi,
-					  double the, double dthe)
+            double phi, double dphi,
+            double the, double dthe)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedronSphere                         Date:    11.12.96 *
@@ -1958,7 +1956,7 @@ GeoPolyhedronSphere::GeoPolyhedronSphere (double rmin, double rmax,
   if (dphi <= 0. || dphi > 2 * M_PI)
     {
       std::cerr
-	<< "GeoPolyhedronSphere: wrong delta phi = " << dphi << std::endl;
+  << "GeoPolyhedronSphere: wrong delta phi = " << dphi << std::endl;
       return;
     }
 
@@ -1971,26 +1969,26 @@ GeoPolyhedronSphere::GeoPolyhedronSphere (double rmin, double rmax,
   if (dthe <= 0. || dthe > M_PI)
     {
       std::cerr
-	<< "GeoPolyhedronSphere: wrong delta theta = " << dthe << std::endl;
+  << "GeoPolyhedronSphere: wrong delta theta = " << dthe << std::endl;
       return;
     }
 
   if ((the + dthe >= M_PI) && (the + dthe < M_PI + 2 * DBL_EPSILON))
-    dthe = M_PI - the;		//G.Barrand : coming from LHCb/S.Ponce.
+    dthe = M_PI - the;    //G.Barrand : coming from LHCb/S.Ponce.
 
   if (the + dthe > M_PI)
     {
       std::cerr
-	<< "GeoPolyhedronSphere: wrong theta + delta theta = "
-	<< the << " " << dthe << std::endl;
+  << "GeoPolyhedronSphere: wrong theta + delta theta = "
+  << the << " " << dthe << std::endl;
       return;
     }
 
   if (rmin < 0. || rmin >= rmax)
     {
       std::cerr
-	<< "GeoPolyhedronSphere: error in radiuses"
-	<< " rmin=" << rmin << " rmax=" << rmax << std::endl;
+  << "GeoPolyhedronSphere: error in radiuses"
+  << " rmin=" << rmin << " rmax=" << rmax << std::endl;
       return;
     }
 
@@ -2015,10 +2013,10 @@ GeoPolyhedronSphere::GeoPolyhedronSphere (double rmin, double rmax,
       zz[i] = rmax * cosa;
       rr[i] = rmax * sina;
       if (np2 > 1)
-	{
-	  zz[i + np1] = rmin * cosa;
-	  rr[i + np1] = rmin * sina;
-	}
+  {
+    zz[i + np1] = rmin * cosa;
+    rr[i + np1] = rmin * sina;
+  }
     }
   if (np2 == 1)
     {
@@ -2040,8 +2038,8 @@ GeoPolyhedronSphere::~GeoPolyhedronSphere ()
 }
 
 GeoPolyhedronTorus::GeoPolyhedronTorus (double rmin,
-					double rmax,
-					double rtor, double phi, double dphi)
+          double rmax,
+          double rtor, double phi, double dphi)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedronTorus                          Date:    11.12.96 *
@@ -2062,16 +2060,16 @@ GeoPolyhedronTorus::GeoPolyhedronTorus (double rmin,
   if (dphi <= 0. || dphi > 2 * M_PI)
     {
       std::cerr
-	<< "GeoPolyhedronTorus: wrong delta phi = " << dphi << std::endl;
+  << "GeoPolyhedronTorus: wrong delta phi = " << dphi << std::endl;
       return;
     }
 
   if (rmin < 0. || rmin >= rmax || rmax >= rtor)
     {
       std::cerr
-	<< "GeoPolyhedronTorus: error in radiuses"
-	<< " rmin=" << rmin << " rmax=" << rmax << " rtorus=" << rtor
-	<< std::endl;
+  << "GeoPolyhedronTorus: error in radiuses"
+  << " rmin=" << rmin << " rmax=" << rmax << " rtorus=" << rtor
+  << std::endl;
       return;
     }
 
@@ -2092,10 +2090,10 @@ GeoPolyhedronTorus::GeoPolyhedronTorus (double rmin,
       zz[i] = rmax * cosa;
       rr[i] = rtor + rmax * sina;
       if (np2 > 1)
-	{
-	  zz[i + np1] = rmin * cosa;
-	  rr[i + np1] = rtor + rmin * sina;
-	}
+  {
+    zz[i + np1] = rmin * cosa;
+    rr[i + np1] = rtor + rmin * sina;
+  }
     }
   if (np2 == 1)
     {

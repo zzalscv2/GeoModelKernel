@@ -3,7 +3,6 @@
 */
 
 #include "GeoModelKernel/GeoBox.h"
-#include "GeoModelKernel/GeoPolyhedron.h"
 #include "GeoModelKernel/GeoShapeAction.h"
 
 const std::string GeoBox::s_classType = "Box";

@@ -4,7 +4,6 @@
 
 #include "GeoModelKernel/GeoTrd.h"
 #include "GeoModelKernel/GeoShapeAction.h"
-#include "GeoModelKernel/GeoPolyhedron.h"
 
 const std::string GeoTrd::s_classType = "Trd";
 const ShapeType GeoTrd::s_classTypeID = 0x16;
@@ -15,12 +14,10 @@ GeoTrd::GeoTrd (double XHalfLength1, double XHalfLength2, double YHalfLength1, d
   , m_yHalfLength1 (YHalfLength1)
   , m_yHalfLength2 (YHalfLength2)
   , m_zHalfLength (ZHalfLength)
-{
-}
+{}
 
 GeoTrd::~GeoTrd()
-{
-}
+{}
 
 double GeoTrd::volume () const
 {

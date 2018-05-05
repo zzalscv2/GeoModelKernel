@@ -47,7 +47,7 @@
 
 #include "GeoModelKernel/GeoVolumeAction.h"
 #include "GeoModelKernel/GeoShape.h"
-#include "CLHEP/Geometry/Transform3D.h"
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <stack>
 
 class GeoPhysVol;
@@ -59,7 +59,7 @@ class GeoCutVolAction : public GeoVolumeAction
   // Shape: the shape to be cut
   // Transformation: Shape transformation with respect to the mother Physical Volume
   GeoCutVolAction(const GeoShape& Shape,
-		  const HepGeom::Transform3D& Transform);
+		  const Transform3D& Transform);
 
   ~GeoCutVolAction();
 
@@ -72,7 +72,7 @@ class GeoCutVolAction : public GeoVolumeAction
   GeoPhysVol*               m_physVol;
 
   const GeoShape&           m_shape;
-  HepGeom::Transform3D      m_transform;
+  Transform3D      m_transform;
 
   std::stack<GeoPhysVol*>*  m_copyStack;
 };

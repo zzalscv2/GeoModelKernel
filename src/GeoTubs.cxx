@@ -4,7 +4,6 @@
 
 #include "GeoModelKernel/GeoTubs.h"
 #include "GeoModelKernel/GeoShapeAction.h"
-#include "GeoModelKernel/GeoPolyhedron.h"
 
 const std::string GeoTubs::s_classType = "Tubs";
 const ShapeType GeoTubs::s_classTypeID = 0x18;

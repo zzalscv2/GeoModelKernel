@@ -6,10 +6,10 @@
 #define GEOMODELKERNEL_GEOGENERICTRAP_H
 
 #include "GeoModelKernel/GeoShape.h"
-#include <CLHEP/Vector/TwoVector.h>
+#include "GeoModelKernel/GeoDefinitions.h"
 #include <vector>
 
-typedef CLHEP::Hep2Vector GeoTwoVector;
+typedef Vector2D GeoTwoVector;
 typedef std::vector<GeoTwoVector> GeoGenericTrapVertices;
 
 class GeoGenericTrap : public GeoShape

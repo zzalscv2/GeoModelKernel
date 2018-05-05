@@ -1,6 +1,6 @@
-# Instructions
+# Instructions for building GeoModelKernel library
 
-## Dependencies
+## Build and Install CLHEP
 
 ### GeoGenericFunctions
 
@@ -11,8 +11,6 @@
   * `cmake -DCMAKE_INSTALL_PREFIX=../install ../GeoGenericFunctions`
   * `make`
   * `make install`
-
-## Compilation of GeoModelKernel
 
 - `mkdir build_gm`
 - `cd build_gm`
