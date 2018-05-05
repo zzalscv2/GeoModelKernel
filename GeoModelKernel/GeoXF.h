@@ -10,8 +10,8 @@
 //----------------------------------------------------------------------//
 #ifndef GEOMODELKERNEL_GEOTRANSFORMFUNCTION_H
 #define GEOMODELKERNEL_GEOTRANSFORMFUNCTION_H
-#include "CLHEP/GenericFunctions/AbsFunction.hh"
-#include "CLHEP/GenericFunctions/Argument.hh"
+#include "GeoGenericFunctions/AbsFunction.h"
+#include "GeoGenericFunctions/Argument.h"
 #include "GeoModelKernel/GeoDefinitions.h"
 //-----------------------------------------------------------------------//
 // Exact return type of arithmentic operations.  To the user, the return //
@@ -43,7 +43,7 @@ namespace GeoXF
 
     // Function value
     virtual Transform3D operator         () (double argument) const = 0;
-    virtual Transform3D operator         () (const Genfun::
+    virtual Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const =
       0;
 
@@ -70,12 +70,12 @@ namespace GeoXF
 
   public:
 
-    Pow (const Transform3D &, Genfun::GENFUNCTION f);
+    Pow (const Transform3D &, GeoGenfun::GENFUNCTION f);
 
       virtual ~ Pow ();
 
     virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const Genfun::
+    virtual Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:
@@ -90,7 +90,7 @@ namespace GeoXF
     const Pow & operator = (const Pow & right);
 
     const Transform3D m_xf;
-    const Genfun::AbsFunction * m_function;
+    const GeoGenfun::AbsFunction * m_function;
 
   };
 
@@ -118,7 +118,7 @@ namespace GeoXF
     virtual unsigned int dimensionality () const;
 
     virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const Genfun::
+    virtual Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:
@@ -151,7 +151,7 @@ namespace GeoXF
     virtual unsigned int dimensionality () const;
 
     virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const Genfun::
+    virtual Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:
@@ -184,7 +184,7 @@ namespace GeoXF
     virtual unsigned int dimensionality () const;
 
     virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const Genfun::
+    virtual Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:

@@ -26,7 +26,7 @@ set(CMAKE_CXX_STANDARD 14)
 ### GeoModelKernel compilation setup ###
 ########################################
 
-find_package(CLHEP REQUIRED)
+find_package(GeoGenericFunctions REQUIRED)
 find_package (Eigen3 REQUIRED)
 # Files
 file(GLOB SOURCES src/*.cxx)
@@ -34,9 +34,9 @@ file(GLOB HEADERS ${module_dir}/*.h)
 
 add_library(${module_dir} SHARED ${SOURCES})
 
-include_directories(${CLHEP_INCLUDE_DIRS})
+include_directories(${GeoGenericFunctions_INCLUDE_DIR})
 include_directories(${EIGEN3_INCLUDE_DIR})
-target_link_libraries (${module_dir} ${CLHEP_LIBRARIES})
+target_link_libraries (${module_dir} ${GeoGenericFunctions_LIBRARIES})
 
 install( TARGETS ${module_dir} DESTINATION lib )
 install( DIRECTORY ${CMAKE_SOURCE_DIR}/${module_dir}
