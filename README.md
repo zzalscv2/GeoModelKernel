@@ -1,6 +1,6 @@
 # Instructions for building GeoModelKernel library
 
-## Build and Install CLHEP
+## Build and Install GeoGenericFunctions
 
 ### GeoGenericFunctions
 
