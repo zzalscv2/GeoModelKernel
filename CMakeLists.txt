@@ -37,11 +37,12 @@ add_subdirectory(external/GeoGenericFunctions)
 file(GLOB SOURCES src/*.cxx)
 file(GLOB HEADERS ${module_dir}/*.h)
 
-include_directories(${EIGEN3_INCLUDE_DIR})
+#include_directories(${EIGEN3_INCLUDE_DIR})
 
 add_library(${module_dir} SHARED ${SOURCES})
 target_link_libraries(${module_dir} PUBLIC GeoGenericFunctions)
-target_include_directories (${module_dir} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/> $<INSTALL_INTERFACE:include>)
+target_include_directories(${module_dir} SYSTEM PUBLIC ${EIGEN3_INCLUDE_DIR})
+target_include_directories(${module_dir} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/> $<INSTALL_INTERFACE:include>)
 
 
 install (TARGETS ${module_dir}
