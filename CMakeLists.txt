@@ -28,7 +28,6 @@ set(CMAKE_CXX_STANDARD 14)
 ### GeoModelKernel compilation setup ###
 ########################################
 
-#find_package(GeoGenericFunctions REQUIRED)
 find_package (Eigen3 REQUIRED)
 
 add_subdirectory(external/GeoGenericFunctions)
