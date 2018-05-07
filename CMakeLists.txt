@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 3.5)
 set(module_dir "GeoModelKernel")
 list (APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
+include(GNUInstallDirs)
+
 ###########################
 ### General Boilerplate ###
 ###########################
@@ -26,30 +28,26 @@ set(CMAKE_CXX_STANDARD 14)
 ### GeoModelKernel compilation setup ###
 ########################################
 
-find_package(GeoGenericFunctions REQUIRED)
 find_package (Eigen3 REQUIRED)
+
+add_subdirectory(external/GeoGenericFunctions)
+
 # Files
 file(GLOB SOURCES src/*.cxx)
 file(GLOB HEADERS ${module_dir}/*.h)
 
+#include_directories(${EIGEN3_INCLUDE_DIR})
+
 add_library(${module_dir} SHARED ${SOURCES})
+target_link_libraries(${module_dir} PUBLIC GeoGenericFunctions)
+target_include_directories(${module_dir} SYSTEM PUBLIC ${EIGEN3_INCLUDE_DIR})
+target_include_directories(${module_dir} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/> $<INSTALL_INTERFACE:include>)
 
-include_directories(${GeoGenericFunctions_INCLUDE_DIR})
-include_directories(${EIGEN3_INCLUDE_DIR})
-target_link_libraries (${module_dir} ${GeoGenericFunctions_LIBRARIES})
 
-install( TARGETS ${module_dir} DESTINATION lib )
-install( DIRECTORY ${CMAKE_SOURCE_DIR}/${module_dir}
-	 DESTINATION include
-	 FILES_MATCHING PATTERN "*.h" )
+install (TARGETS ${module_dir}
+         EXPORT "${module_dir}Targets"
+         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install (DIRECTORY ${module_dir}
+         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
-# Include in app bundle
-if(APPLE)
-    install(TARGETS ${module_dir}
-        DESTINATION ${PROJECT_BINARY_DIR}/local/bin/vp1light.app/Contents/Frameworks)
-
-    install(
-        DIRECTORY ${CMAKE_SOURCE_DIR}/${module_dir}/${module_dir}/
-        DESTINATION ${PROJECT_BINARY_DIR}/local/bin/vp1light.app/Contents/local/include/${module_dir}
-        FILES_MATCHING PATTERN "*.h")
-endif()
