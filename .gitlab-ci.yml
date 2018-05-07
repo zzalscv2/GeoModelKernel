@@ -7,6 +7,7 @@ before_script:
 
 variables:
   CMAKE_ARGS: -GNinja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=../install
+  GIT_SUBMODULE_STRATEGY: recursive
 
 .build_template: &build_template
   stage: build
@@ -16,6 +17,7 @@ variables:
     - mkdir build
     - mkdir install
     - cd build
+    - echo "${CMAKE_ARGS}"
     - cmake ${CMAKE_ARGS}  ..
     - cmake --build . -- -j$(nproc)
     - cmake --build . -- install
