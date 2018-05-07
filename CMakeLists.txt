@@ -48,6 +48,6 @@ install (TARGETS ${module_dir}
          EXPORT "${module_dir}Targets"
          LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
          RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install (DIRECTORY include
+install (DIRECTORY ${module_dir}
          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
