@@ -25,7 +25,7 @@ The example shows how to build and install GeoModelKernel at ${GEOMODEL_INSTALL_
 It assumes that Eigen is already installed on the system at ${EIGEN3_INSTALL_DIR}
 
 ``` bash
-git clone --recurse-submodules https://gitlab.cern.ch/GeoModelDev/GeoModelKernel.git geomodel_src
+git clone --recurse-submodules https://:@gitlab.cern.ch:8443/GeoModelDev/GeoModelKernel.git geomodel_src
 mkdir geomodel_build
 cd geomodel_build
 cmake -DCMAKE_INSTALL_PREFIX=${GEOMODEL_INSTALL_DIR} -DEIGEN3_INCLUDE_DIR=${EIGEN3_INSTALL_DIR}/include/eigen3 ../geomodel_src
