@@ -32,3 +32,18 @@ cmake -DCMAKE_INSTALL_PREFIX=${GEOMODEL_INSTALL_DIR} -DEIGEN3_INCLUDE_DIR=${EIGE
 make
 make install
 ```
+
+## Build and Install on Mac OS
+
+Installing Eigen3 with Brew and using a local `install` folder for the final installation:
+
+```bash
+brew install eigen
+git clone --recurse-submodules https://gitlab.cern.ch/GeoModelDev/GeoModelKernel.git geomodel_src
+mkdir geomodel_build
+cd geomodel_build
+cmake -DCMAKE_INSTALL_PREFIX=../install -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3 ../geomodel_src
+make
+make install
+```
+
