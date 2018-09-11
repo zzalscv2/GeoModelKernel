@@ -15,11 +15,10 @@
  *   3. Def Abs positions of Full Physical Volumes
  */
 
+#include "GeoModelKernel/GeoDefinitions.h"
+
 class GeoAlignableTransform;
 class GeoVFullPhysVol;
-namespace HepGeom {
-  class Transform3D;
-}
 
 class GeoVAlignmentStore
 {
