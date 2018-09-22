@@ -9,7 +9,9 @@
 #include <string>
 
 GeoAccessVolumeAction::GeoAccessVolumeAction(unsigned int Index, const GeoVAlignmentStore* store)
-  : m_index(Index)
+  : m_transform(Transform3D::Identity())
+  , m_defTransform(Transform3D::Identity())
+  , m_index(Index)
   , m_counter(0)
   , m_nameTag(nullptr)
   , m_serialDenominator(nullptr)

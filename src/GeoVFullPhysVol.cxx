@@ -45,7 +45,7 @@ const Transform3D & GeoVFullPhysVol::getAbsoluteTransform(GeoVAlignmentStore* st
 
   // The cache is empty. Compute the absolute position from the top of the tree down to here, and cache it 
   PVConstLink child(this), parent(getParent());
-  Transform3D tProd;
+  Transform3D tProd(Transform3D::Identity());
 
   while (parent) {
 #ifdef HOSED
@@ -107,7 +107,7 @@ const Transform3D& GeoVFullPhysVol::getDefAbsoluteTransform(GeoVAlignmentStore* 
 
   // The cache is empty. Compute the absolute position from the top of the tree down to here, and cache it 
   PVConstLink child(this), parent(getParent());
-  Transform3D tProd;
+  Transform3D tProd(Transform3D::Identity());
 
   while (parent) {
 #ifdef HOSED
