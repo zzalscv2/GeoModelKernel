@@ -43,7 +43,7 @@ PVConstLink GeoPhysVol::getChildVol(unsigned int index) const
 }
 
 Transform3D GeoPhysVol::getXToChildVol(unsigned int index
-						,const GeoVAlignmentStore* store) const
+				       ,const GeoVAlignmentStore* store) const
 {
   GeoAccessVolumeAction av(index,store);
   exec(&av);
@@ -51,7 +51,7 @@ Transform3D GeoPhysVol::getXToChildVol(unsigned int index
 }
 
 Transform3D GeoPhysVol::getDefXToChildVol(unsigned int index
-						   ,const GeoVAlignmentStore* store) const
+					  ,const GeoVAlignmentStore* store) const
 {
   GeoAccessVolumeAction av(index,store);
   exec(&av);
@@ -124,7 +124,7 @@ Transform3D GeoPhysVol::getX(const GeoVAlignmentStore* store) const {
   // Check we are not shared:
   //
   if (isShared()) throw std::runtime_error("Transform requested from shared volume");
-  Transform3D xform;
+  Transform3D xform(Transform3D::Identity());
   //
   // Get the address of the first graph node, from the parent:
   //
@@ -158,7 +158,7 @@ Transform3D GeoPhysVol::getDefX(const GeoVAlignmentStore* store) const {
   // Check we are not shared:
   //
   if (isShared()) throw std::runtime_error("Transform requested from shared volume");
-  Transform3D xform;
+  Transform3D xform(Transform3D::Identity());
   //
   // Get the address of the first graph node, from the parent:
   //

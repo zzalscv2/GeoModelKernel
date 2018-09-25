@@ -74,8 +74,8 @@ class GeoVolumeCursor final : public GeoNodeAction
 
   PVConstLink                           m_parent;
   PVConstLink                           m_volume;
-  Transform3D                     m_transform;
-  Transform3D                     m_defTransform;
+  Transform3D                           m_transform;
+  Transform3D                           m_defTransform;
   
   unsigned int                          m_majorIndex;
   unsigned int                          m_minorIndex;

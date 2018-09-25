@@ -5,6 +5,10 @@
 #include "GeoModelKernel/GeoTraversalState.h"
 
 GeoTraversalState::GeoTraversalState ()
+  : m_absTransform(Transform3D::Identity())
+  , m_defAbsTransform(Transform3D::Identity())
+  , m_transform(Transform3D::Identity())
+  , m_defTransform(Transform3D::Identity())
 {
 }
 
@@ -72,7 +76,7 @@ void GeoTraversalState::nextLevel (const GeoVPhysVol* pv)
   //     
 
   m_absTransform = m_defAbsTransform = m_transform = m_defTransform =
-    Transform3D ();
+    Transform3D::Identity();
 }
 
 void GeoTraversalState::previousLevel ()
@@ -83,7 +87,7 @@ void GeoTraversalState::previousLevel ()
   m_defAbsTransformList.pop ();
   m_absNameList.pop ();
   m_path.pop();
-  m_transform = m_defTransform = Transform3D ();
+  m_transform = m_defTransform = Transform3D::Identity();
 }
 
 const GeoNodePath * GeoTraversalState::getPath () const

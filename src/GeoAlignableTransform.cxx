@@ -22,7 +22,7 @@ GeoAlignableTransform::~GeoAlignableTransform()
 Transform3D GeoAlignableTransform::getTransform(const GeoVAlignmentStore* store) const
 {
   const Transform3D* delta = (store==nullptr ? m_delta : store->getDelta(this));
-  return GeoTransform::getTransform(nullptr) * (delta==nullptr ? Transform3D() : *delta);
+  return GeoTransform::getTransform(nullptr) * (delta==nullptr ? Transform3D(Transform3D::Identity()) : *delta);
 }
 
 void GeoAlignableTransform::setDelta (const Transform3D& delta, GeoVAlignmentStore* store)

@@ -11,6 +11,8 @@
 GeoAccessVolAndSTAction::GeoAccessVolAndSTAction(unsigned int index)
   : m_volume(0)
   , m_serialTransformer(0)
+  , m_transform(Transform3D::Identity())
+  , m_defTransform(Transform3D::Identity())
   , m_index(index)
   , m_counter(0)
   , m_nameTag(0)
