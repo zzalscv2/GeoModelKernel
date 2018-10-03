@@ -1,3 +1,3 @@
 [submodule "external/GeoGenericFunctions"]
 	path = external/GeoGenericFunctions
-	url = https://gitlab.cern.ch/GeoModelDev/GeoGenericFunctions.git
+	url = ../GeoGenericFunctions.git
