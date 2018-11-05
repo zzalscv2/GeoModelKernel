@@ -30,10 +30,10 @@ class GeoVolumeCursor final : public GeoNodeAction
   PVConstLink getVolume () const;
 
   /// Returns the transformation to the volume.
-  Transform3D getTransform () const;
+  GeoTrf::Transform3D getTransform () const;
   
   /// Returns the default ransformation to the volume.
-  Transform3D getDefTransform () const;
+  GeoTrf::Transform3D getDefTransform () const;
 
   /// Returns the name of the volume.  From nametag or serial denominator.
   std::string getName () const;
@@ -74,8 +74,8 @@ class GeoVolumeCursor final : public GeoNodeAction
 
   PVConstLink                           m_parent;
   PVConstLink                           m_volume;
-  Transform3D                           m_transform;
-  Transform3D                           m_defTransform;
+  GeoTrf::Transform3D                           m_transform;
+  GeoTrf::Transform3D                           m_defTransform;
   
   unsigned int                          m_majorIndex;
   unsigned int                          m_minorIndex;

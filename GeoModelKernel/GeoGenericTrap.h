@@ -9,7 +9,7 @@
 #include "GeoModelKernel/GeoDefinitions.h"
 #include <vector>
 
-typedef Vector2D GeoTwoVector;
+typedef GeoTrf::Vector2D GeoTwoVector;
 typedef std::vector<GeoTwoVector> GeoGenericTrapVertices;
 
 class GeoGenericTrap : public GeoShape

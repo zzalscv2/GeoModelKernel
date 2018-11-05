@@ -18,7 +18,7 @@
 #include "GeoModelKernel/GeoDefinitions.h"
 #include <vector>
 
-typedef Vector3D GeoFacetVertex;
+typedef GeoTrf::Vector3D GeoFacetVertex;
 
 // ** Base class
 class GeoFacet : public RCBase

@@ -29,12 +29,12 @@ namespace GeoXF
     return Product (&a, &b);
   }
 
-  PreMult operator * (const Transform3D & xf, const Function & b)
+  PreMult operator * (const GeoTrf::Transform3D & xf, const Function & b)
   {
     return PreMult (xf, &b);
   }
 
-  PostMult operator * (const Function & a, const Transform3D & xf)
+  PostMult operator * (const Function & a, const GeoTrf::Transform3D & xf)
   {
     return PostMult (&a, xf);
   }
@@ -86,12 +86,12 @@ namespace GeoXF
     return m_arg1->dimensionality ();
   }
 
-  Transform3D Product::operator        () (double x) const
+  GeoTrf::Transform3D Product::operator        () (double x) const
   {
     return (*m_arg1) (x) * (*m_arg2) (x);
   }
 
-  Transform3D Product::operator        () (const GeoGenfun::Argument & x) const
+  GeoTrf::Transform3D Product::operator        () (const GeoGenfun::Argument & x) const
   {
     return (*m_arg1) (x) * (*m_arg2) (x);
   }
@@ -104,7 +104,7 @@ namespace GeoXF
   //                                                                  //
   //------------------------------------------------------------------
 
-  PreMult::PreMult (const Transform3D & arg1,
+  PreMult::PreMult (const GeoTrf::Transform3D & arg1,
         const Function * arg2):m_arg1 (arg1),
     m_arg2 (arg2->clone ())
   {
@@ -134,12 +134,12 @@ namespace GeoXF
     return m_arg2->dimensionality ();
   }
 
-  Transform3D PreMult::operator        () (double x) const
+  GeoTrf::Transform3D PreMult::operator        () (double x) const
   {
     return m_arg1 * (*m_arg2) (x);
   }
 
-  Transform3D PreMult::operator        () (const GeoGenfun::Argument & x) const
+  GeoTrf::Transform3D PreMult::operator        () (const GeoGenfun::Argument & x) const
   {
     return m_arg1 * (*m_arg2) (x);
   }
@@ -152,7 +152,7 @@ namespace GeoXF
   //------------------------------------------------------------------//
 
   PostMult::PostMult (const Function * arg1,
-          const Transform3D & arg2):m_arg1 (arg1->clone ()),
+          const GeoTrf::Transform3D & arg2):m_arg1 (arg1->clone ()),
     m_arg2 (arg2)
   {
   }
@@ -181,18 +181,18 @@ namespace GeoXF
     return m_arg1->dimensionality ();
   }
 
-  Transform3D PostMult::operator        () (double x) const
+  GeoTrf::Transform3D PostMult::operator        () (double x) const
   {
     return (*m_arg1) (x) * m_arg2;
   }
 
-  Transform3D PostMult::operator        () (const GeoGenfun::Argument & x) const
+  GeoTrf::Transform3D PostMult::operator        () (const GeoGenfun::Argument & x) const
   {
     return (*m_arg1) (x) * m_arg2;
   }
 
 
-  Pow::Pow (const Transform3D & xform, GeoGenfun::GENFUNCTION f):m_xf (xform),
+  Pow::Pow (const GeoTrf::Transform3D & xform, GeoGenfun::GENFUNCTION f):m_xf (xform),
     m_function (f.clone ())
   {
   }
@@ -202,13 +202,13 @@ namespace GeoXF
     delete m_function;
   }
 
-  Transform3D Pow::operator() (double x) const
+  GeoTrf::Transform3D Pow::operator() (double x) const
   {
     //
     // Get the translation part and the rotation part:
     //
-    RotationMatrix3D rotate = m_xf.rotation ();
-    Vector3D translate = m_xf.translation ();
+    GeoTrf::RotationMatrix3D rotate = m_xf.rotation ();
+    GeoTrf::Vector3D translate = m_xf.translation ();
     Eigen::AngleAxis<double> aa(rotate);
     //
     // Evaluate the function
@@ -223,10 +223,10 @@ namespace GeoXF
     //
     // Now compose these and return a result:
     //
-    return Translation3D (translate) * Transform3D(aa);
+    return GeoTrf::Translation3D (translate) * GeoTrf::Transform3D(aa);
   }
 
-  Transform3D Pow::operator        () (const GeoGenfun::Argument & argument) const
+  GeoTrf::Transform3D Pow::operator        () (const GeoGenfun::Argument & argument) const
   {
     return operator        () (argument[0]);
   }

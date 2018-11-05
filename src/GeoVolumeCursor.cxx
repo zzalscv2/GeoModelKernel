@@ -11,8 +11,8 @@
 
 GeoVolumeCursor::GeoVolumeCursor (PVConstLink parent, GeoVAlignmentStore* store)
   : m_parent(parent)
-  , m_transform(Transform3D::Identity())
-  , m_defTransform(Transform3D::Identity())
+  , m_transform(GeoTrf::Transform3D::Identity())
+  , m_defTransform(GeoTrf::Transform3D::Identity())
   , m_majorIndex(0)
   , m_minorIndex(0)
   , m_minorLimit(0)
@@ -101,8 +101,8 @@ void GeoVolumeCursor::handlePhysVol (const GeoPhysVol *vol)
   m_volume = vol;
   unsigned int listSize = m_pendingTransformList.size ();
   if (listSize == 0) {
-    m_transform    = Transform3D::Identity();
-    m_defTransform = Transform3D::Identity();
+    m_transform    = GeoTrf::Transform3D::Identity();
+    m_defTransform = GeoTrf::Transform3D::Identity();
   }
   else {
     m_transform = m_pendingTransformList[0]->getTransform(m_alignStore);
@@ -120,8 +120,8 @@ void GeoVolumeCursor::handleFullPhysVol (const GeoFullPhysVol *vol)
   m_volume = vol;
   unsigned int listSize = m_pendingTransformList.size ();
   if (listSize == 0) {
-    m_transform    = Transform3D::Identity();
-    m_defTransform = Transform3D::Identity();
+    m_transform    = GeoTrf::Transform3D::Identity();
+    m_defTransform = GeoTrf::Transform3D::Identity();
   }
   else {
     m_transform = m_pendingTransformList[0]->getTransform(m_alignStore);
@@ -144,8 +144,8 @@ void GeoVolumeCursor::handleSerialTransformer (const GeoSerialTransformer  *sT)
   
   unsigned int listSize = m_pendingTransformList.size ();
   if (listSize == 0) {
-    m_transform    = Transform3D::Identity();
-    m_defTransform = Transform3D::Identity();
+    m_transform    = GeoTrf::Transform3D::Identity();
+    m_defTransform = GeoTrf::Transform3D::Identity();
   }
   else {
     m_transform = m_pendingTransformList[0]->getTransform(m_alignStore);
@@ -190,7 +190,7 @@ PVConstLink GeoVolumeCursor::getVolume () const
   return m_volume;
 }
 
-Transform3D GeoVolumeCursor::getTransform () const
+GeoTrf::Transform3D GeoVolumeCursor::getTransform () const
 {
   if (m_minorLimit) {
     return m_transform*m_serialTransformer->getTransform(m_minorIndex);
@@ -200,7 +200,7 @@ Transform3D GeoVolumeCursor::getTransform () const
   }
 }
 
-Transform3D GeoVolumeCursor::getDefTransform () const
+GeoTrf::Transform3D GeoVolumeCursor::getDefTransform () const
 {
   if (m_minorLimit) {
     return m_defTransform*m_serialTransformer->getTransform(m_minorIndex);

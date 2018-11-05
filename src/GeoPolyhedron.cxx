@@ -124,7 +124,7 @@ GeoPolyhedron::GeoPolyhedron (const GeoPolyhedron & from)
     {
       m_nvert = from.m_nvert;
       m_nface = from.m_nface;
-      m_pV = new Vector3D[m_nvert + 1];
+      m_pV = new GeoTrf::Vector3D[m_nvert + 1];
       m_pF = new GeoFacet[m_nface + 1];
       int i;
       for (i = 0; i <= m_nvert; i++)
@@ -159,7 +159,7 @@ GeoPolyhedron & GeoPolyhedron::operator= (const GeoPolyhedron & from)
     {
       m_nvert = from.m_nvert;
       m_nface = from.m_nface;
-      m_pV = new Vector3D[m_nvert + 1];
+      m_pV = new GeoTrf::Vector3D[m_nvert + 1];
       m_pF = new GeoFacet[m_nface + 1];
       int
   i;
@@ -212,7 +212,7 @@ GeoPolyhedron::FindNeighbour (int iFace, int iNode, int iOrder) const
   return (m_pF[iFace].m_edge[i].v > 0) ? 0 : m_pF[iFace].m_edge[i].f;
 }
 
-Vector3D GeoPolyhedron::FindNodeNormal (int iFace, int iNode) const
+GeoTrf::Vector3D GeoPolyhedron::FindNodeNormal (int iFace, int iNode) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::FindNodeNormal               Date:    22.11.99 *
@@ -222,7 +222,7 @@ Vector3D GeoPolyhedron::FindNodeNormal (int iFace, int iNode) const
  *                                                                     *
  ***********************************************************************/
 {
-  Vector3D
+  GeoTrf::Vector3D
     normal =
     GetUnitNormal (iFace);
   int
@@ -296,7 +296,7 @@ GeoPolyhedron::AllocateMemory (int Nvert, int Nface)
 {
   m_nvert = Nvert;
   m_nface = Nface;
-  m_pV = new Vector3D[m_nvert + 1];
+  m_pV = new GeoTrf::Vector3D[m_nvert + 1];
   m_pF = new GeoFacet[m_nface + 1];
 }
 
@@ -639,7 +639,7 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
       kk[i] = k;
       if (r[i] == 0.)
   {
-    m_pV[k++] = Vector3D (0, 0, z[i]);
+    m_pV[k++] = GeoTrf::Vector3D (0, 0, z[i]);
   }
       else
   {
@@ -653,7 +653,7 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
       kk[i] = k;
       if (r[i] == 0.)
   {
-    m_pV[k++] = Vector3D (0, 0, z[i]);
+    m_pV[k++] = GeoTrf::Vector3D (0, 0, z[i]);
   }
       else
   {
@@ -670,7 +670,7 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
       kk[i] = k;
       if (r[i] == 0.)
   {
-    m_pV[k++] = Vector3D (0, 0, z[i]);
+    m_pV[k++] = GeoTrf::Vector3D (0, 0, z[i]);
   }
       else
   {
@@ -685,7 +685,7 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
   {
     kk[i] = k;
     if (r[i] == 0.)
-      m_pV[k] = Vector3D (0, 0, z[i]);
+      m_pV[k] = GeoTrf::Vector3D (0, 0, z[i]);
   }
       else
   {
@@ -703,7 +703,7 @@ GeoPolyhedron::RotateAroundZ (int nstep, double phi, double dphi,
       for (i = i1beg; i <= i2end; i++)
   {
     if (r[i] != 0.)
-      m_pV[kk[i] + j] = Vector3D (r[i] * cosPhi, r[i] * sinPhi, z[i]);
+      m_pV[kk[i] + j] = GeoTrf::Vector3D (r[i] * cosPhi, r[i] * sinPhi, z[i]);
   }
     }
 
@@ -1010,8 +1010,8 @@ GeoPolyhedron::InvertFacets ()
     }
 }
 
-GeoPolyhedron & GeoPolyhedron::Transform (const RotationMatrix3D& rotation,
-            const Vector3D & translation)
+GeoPolyhedron & GeoPolyhedron::Transform (const GeoTrf::RotationMatrix3D& rotation,
+					  const GeoTrf::Vector3D & translation)
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::Transform                    Date:    01.12.99  *
@@ -1031,9 +1031,9 @@ GeoPolyhedron & GeoPolyhedron::Transform (const RotationMatrix3D& rotation,
       //  C H E C K   D E T E R M I N A N T   A N D
       //  I N V E R T   F A C E T S   I F   I T   I S   N E G A T I V E
 
-      Vector3D x = rotation * Vector3D (1, 0, 0);
-      Vector3D y = rotation * Vector3D (0, 1, 0);
-      Vector3D z = rotation * Vector3D (0, 0, 1);
+      GeoTrf::Vector3D x = rotation * GeoTrf::Vector3D (1, 0, 0);
+      GeoTrf::Vector3D y = rotation * GeoTrf::Vector3D (0, 1, 0);
+      GeoTrf::Vector3D z = rotation * GeoTrf::Vector3D (0, 0, 1);
       if ((x.cross (y)).dot (z) < 0)
   InvertFacets ();
     }
@@ -1079,7 +1079,7 @@ bool GeoPolyhedron::GetNextVertexIndex (int &index, int &edgeFlag) const
     }
 }
 
-Vector3D GeoPolyhedron::GetVertex (int index) const
+GeoTrf::Vector3D GeoPolyhedron::GetVertex (int index) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetVertex                   Date:    03.09.96  *
@@ -1094,13 +1094,13 @@ Vector3D GeoPolyhedron::GetVertex (int index) const
       std::cerr
   << "GeoPolyhedron::GetVertex: irrelevant index " << index
   << std::endl;
-      return Vector3D ();
+      return GeoTrf::Vector3D ();
     }
   return m_pV[index];
 }
 
 bool
-GeoPolyhedron::GetNextVertex (Vector3D & vertex, int &edgeFlag) const
+GeoPolyhedron::GetNextVertex (GeoTrf::Vector3D & vertex, int &edgeFlag) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextVertex               Date:    22.07.96  *
@@ -1119,8 +1119,8 @@ GeoPolyhedron::GetNextVertex (Vector3D & vertex, int &edgeFlag) const
 }
 
 bool
-  GeoPolyhedron::GetNextVertex (Vector3D & vertex, int &edgeFlag,
-        Vector3D & normal) const
+  GeoPolyhedron::GetNextVertex (GeoTrf::Vector3D & vertex, int &edgeFlag,
+        GeoTrf::Vector3D & normal) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextVertex               Date:    26.11.99  *
@@ -1249,8 +1249,8 @@ GeoPolyhedron::GetNextEdgeIndeces (int &i1, int &i2, int &edgeFlag) const
 }
 
 bool
-  GeoPolyhedron::GetNextEdge (Vector3D & p1,
-            Vector3D & p2, int &edgeFlag) const
+  GeoPolyhedron::GetNextEdge (GeoTrf::Vector3D & p1,
+            GeoTrf::Vector3D & p2, int &edgeFlag) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextEdge                 Date:    30.09.96  *
@@ -1269,7 +1269,7 @@ bool
 }
 
 bool
-  GeoPolyhedron::GetNextEdge (Vector3D & p1, Vector3D & p2,
+  GeoPolyhedron::GetNextEdge (GeoTrf::Vector3D & p1, GeoTrf::Vector3D & p2,
             int &edgeFlag, int &iface1, int &iface2) const
 /***********************************************************************
  *                                                                     *
@@ -1335,8 +1335,8 @@ GeoPolyhedron::GetFacet (int iFace, int &n, int *iNodes,
 }
 
 void
-GeoPolyhedron::GetFacet (int index, int &n, Vector3D * nodes,
-       int *edgeFlags, Vector3D * normals) const
+GeoPolyhedron::GetFacet (int index, int &n, GeoTrf::Vector3D * nodes,
+       int *edgeFlags, GeoTrf::Vector3D * normals) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetFacet                    Date:    17.11.99  *
@@ -1360,8 +1360,8 @@ GeoPolyhedron::GetFacet (int index, int &n, Vector3D * nodes,
 }
 
 bool
-  GeoPolyhedron::GetNextFacet (int &n, Vector3D * nodes,
-             int *edgeFlags, Vector3D * normals) const
+  GeoPolyhedron::GetNextFacet (int &n, GeoTrf::Vector3D * nodes,
+             int *edgeFlags, GeoTrf::Vector3D * normals) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextFacet                Date:    19.11.99  *
@@ -1398,7 +1398,7 @@ bool
     }
 }
 
-Vector3D GeoPolyhedron::GetNormal (int iFace) const
+GeoTrf::Vector3D GeoPolyhedron::GetNormal (int iFace) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNormal                    Date:    19.11.99 *
@@ -1413,7 +1413,7 @@ Vector3D GeoPolyhedron::GetNormal (int iFace) const
       std::cerr
   << "GeoPolyhedron::GetNormal: irrelevant index " << iFace
   << std::endl;
-      return Vector3D ();
+      return GeoTrf::Vector3D ();
     }
 
   int
@@ -1433,7 +1433,7 @@ Vector3D GeoPolyhedron::GetNormal (int iFace) const
   return (m_pV[i2] - m_pV[i0]).cross (m_pV[i3] - m_pV[i1]);
 }
 
-Vector3D GeoPolyhedron::GetUnitNormal (int iFace) const
+GeoTrf::Vector3D GeoPolyhedron::GetUnitNormal (int iFace) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNormal                    Date:    19.11.99 *
@@ -1448,7 +1448,7 @@ Vector3D GeoPolyhedron::GetUnitNormal (int iFace) const
       std::cerr
   << "GeoPolyhedron::GetUnitNormal: irrelevant index " << iFace
   << std::endl;
-      return Vector3D ();
+      return GeoTrf::Vector3D ();
     }
 
   int
@@ -1465,13 +1465,13 @@ Vector3D GeoPolyhedron::GetUnitNormal (int iFace) const
     iabs (m_pF[iFace].m_edge[3].v);
   if (i3 == 0)
     i3 = i0;
-  Vector3D
+  GeoTrf::Vector3D
     nm = (m_pV[i2] - m_pV[i0]).
     cross (m_pV[i3] - m_pV[i1]);
   return nm.normalized();
 }
 
-bool GeoPolyhedron::GetNextNormal (Vector3D & normal) const
+bool GeoPolyhedron::GetNextNormal (GeoTrf::Vector3D & normal) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextNormal               Date:    22.07.96  *
@@ -1497,7 +1497,7 @@ bool GeoPolyhedron::GetNextNormal (Vector3D & normal) const
     }
 }
 
-bool GeoPolyhedron::GetNextUnitNormal (Vector3D & normal) const
+bool GeoPolyhedron::GetNextUnitNormal (GeoTrf::Vector3D & normal) const
 /***********************************************************************
  *                                                                     *
  * Name: GeoPolyhedron::GetNextUnitNormal           Date:    16.09.96  *
@@ -1558,7 +1558,7 @@ GeoPolyhedron::GetVolume () const
       int i1 = iabs (m_pF[iFace].m_edge[1].v);
       int i2 = iabs (m_pF[iFace].m_edge[2].v);
       int i3 = iabs (m_pF[iFace].m_edge[3].v);
-      Vector3D g;
+      GeoTrf::Vector3D g;
       if (i3 == 0)
   {
     i3 = i0;
@@ -1592,14 +1592,14 @@ GeoPolyhedronTrd2::GeoPolyhedronTrd2 (double Dx1, double Dx2,
 {
   AllocateMemory (8, 6);
 
-  m_pV[1] = Vector3D (-Dx1, -Dy1, -Dz);
-  m_pV[2] = Vector3D (Dx1, -Dy1, -Dz);
-  m_pV[3] = Vector3D (Dx1, Dy1, -Dz);
-  m_pV[4] = Vector3D (-Dx1, Dy1, -Dz);
-  m_pV[5] = Vector3D (-Dx2, -Dy2, Dz);
-  m_pV[6] = Vector3D (Dx2, -Dy2, Dz);
-  m_pV[7] = Vector3D (Dx2, Dy2, Dz);
-  m_pV[8] = Vector3D (-Dx2, Dy2, Dz);
+  m_pV[1] = GeoTrf::Vector3D (-Dx1, -Dy1, -Dz);
+  m_pV[2] = GeoTrf::Vector3D (Dx1, -Dy1, -Dz);
+  m_pV[3] = GeoTrf::Vector3D (Dx1, Dy1, -Dz);
+  m_pV[4] = GeoTrf::Vector3D (-Dx1, Dy1, -Dz);
+  m_pV[5] = GeoTrf::Vector3D (-Dx2, -Dy2, Dz);
+  m_pV[6] = GeoTrf::Vector3D (Dx2, -Dy2, Dz);
+  m_pV[7] = GeoTrf::Vector3D (Dx2, Dy2, Dz);
+  m_pV[8] = GeoTrf::Vector3D (-Dx2, Dy2, Dz);
 
   CreatePrism ();
 }
@@ -1667,17 +1667,17 @@ GeoPolyhedronTrap::GeoPolyhedronTrap (double Dz,
   AllocateMemory (8, 6);
 
   m_pV[1] =
-    Vector3D (-DzTthetaCphi - Dy1Talp1 - Dx1, -DzTthetaSphi - Dy1, -Dz);
+    GeoTrf::Vector3D (-DzTthetaCphi - Dy1Talp1 - Dx1, -DzTthetaSphi - Dy1, -Dz);
   m_pV[2] =
-    Vector3D (-DzTthetaCphi - Dy1Talp1 + Dx1, -DzTthetaSphi - Dy1, -Dz);
+    GeoTrf::Vector3D (-DzTthetaCphi - Dy1Talp1 + Dx1, -DzTthetaSphi - Dy1, -Dz);
   m_pV[3] =
-    Vector3D (-DzTthetaCphi + Dy1Talp1 + Dx2, -DzTthetaSphi + Dy1, -Dz);
+    GeoTrf::Vector3D (-DzTthetaCphi + Dy1Talp1 + Dx2, -DzTthetaSphi + Dy1, -Dz);
   m_pV[4] =
-    Vector3D (-DzTthetaCphi + Dy1Talp1 - Dx2, -DzTthetaSphi + Dy1, -Dz);
-  m_pV[5] = Vector3D (DzTthetaCphi - Dy2Talp2 - Dx3, DzTthetaSphi - Dy2, Dz);
-  m_pV[6] = Vector3D (DzTthetaCphi - Dy2Talp2 + Dx3, DzTthetaSphi - Dy2, Dz);
-  m_pV[7] = Vector3D (DzTthetaCphi + Dy2Talp2 + Dx4, DzTthetaSphi + Dy2, Dz);
-  m_pV[8] = Vector3D (DzTthetaCphi + Dy2Talp2 - Dx4, DzTthetaSphi + Dy2, Dz);
+    GeoTrf::Vector3D (-DzTthetaCphi + Dy1Talp1 - Dx2, -DzTthetaSphi + Dy1, -Dz);
+  m_pV[5] = GeoTrf::Vector3D (DzTthetaCphi - Dy2Talp2 - Dx3, DzTthetaSphi - Dy2, Dz);
+  m_pV[6] = GeoTrf::Vector3D (DzTthetaCphi - Dy2Talp2 + Dx3, DzTthetaSphi - Dy2, Dz);
+  m_pV[7] = GeoTrf::Vector3D (DzTthetaCphi + Dy2Talp2 + Dx4, DzTthetaSphi + Dy2, Dz);
+  m_pV[8] = GeoTrf::Vector3D (DzTthetaCphi + Dy2Talp2 - Dx4, DzTthetaSphi + Dy2, Dz);
 
   CreatePrism ();
 }

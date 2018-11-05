@@ -11,7 +11,7 @@
 #include "GeoModelKernel/GeoShapeSubtraction.h"
 
 GeoCutVolAction::GeoCutVolAction(const GeoShape& Shape,
-				 const Transform3D& Transform)
+				 const GeoTrf::Transform3D& Transform)
   : GeoVolumeAction (GeoVolumeAction::TOP_DOWN)
   , m_physVol(0)
   , m_shape(Shape)
@@ -59,7 +59,7 @@ void GeoCutVolAction::handleVPhysVol(const GeoVPhysVol *pv)
     GeoPhysVol* copyParent = m_copyStack->top();
 
     // Calculate cut transform to the reference frame of current PV
-    Transform3D cutTransform = (this->getState()->getAbsoluteTransform()).inverse()*m_transform;
+    GeoTrf::Transform3D cutTransform = (this->getState()->getAbsoluteTransform()).inverse()*m_transform;
 
     // Construct new PV
     const GeoShape& cutShape = (*lvShapeOriginal).subtract(m_shape << cutTransform);

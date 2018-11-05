@@ -54,7 +54,7 @@ class GeoShape : public RCBase
   const GeoShapeIntersection & intersect (const GeoShape& shape) const;
   
   //	Shift shapes, for boolean operations.
-  const GeoShapeShift & operator << (const Transform3D &shift) const;
+  const GeoShapeShift & operator << (const GeoTrf::Transform3D &shift) const;
   
   //	Returns the shape type, as a string.
   virtual const std::string & type () const = 0;

@@ -42,8 +42,8 @@ namespace GeoXF
     virtual unsigned int dimensionality () const;	//returns 1;
 
     // Function value
-    virtual Transform3D operator         () (double argument) const = 0;
-    virtual Transform3D operator         () (const GeoGenfun::
+    virtual GeoTrf::Transform3D operator         () (double argument) const = 0;
+    virtual GeoTrf::Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const =
       0;
 
@@ -70,12 +70,12 @@ namespace GeoXF
 
   public:
 
-    Pow (const Transform3D &, GeoGenfun::GENFUNCTION f);
+    Pow (const GeoTrf::Transform3D &, GeoGenfun::GENFUNCTION f);
 
       virtual ~ Pow ();
 
-    virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const GeoGenfun::
+    virtual GeoTrf::Transform3D operator         () (double argument) const;
+    virtual GeoTrf::Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:
@@ -89,7 +89,7 @@ namespace GeoXF
     // Assignment operator
     const Pow & operator = (const Pow & right);
 
-    const Transform3D m_xf;
+    const GeoTrf::Transform3D m_xf;
     const GeoGenfun::AbsFunction * m_function;
 
   };
@@ -99,8 +99,8 @@ namespace GeoXF
 
 
   Product operator * (const Function & op1, const Function & op2);
-  PreMult operator * (const Transform3D & xf, const Function & op2);
-  PostMult operator * (const Function & op2, const Transform3D & xf);
+  PreMult operator * (const GeoTrf::Transform3D & xf, const Function & op2);
+  PostMult operator * (const Function & op2, const GeoTrf::Transform3D & xf);
 
 
   // Internally used class:: Product:
@@ -117,8 +117,8 @@ namespace GeoXF
 
     virtual unsigned int dimensionality () const;
 
-    virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const GeoGenfun::
+    virtual GeoTrf::Transform3D operator         () (double argument) const;
+    virtual GeoTrf::Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:
@@ -144,14 +144,14 @@ namespace GeoXF
   public:
 
 
-    PreMult (const Transform3D & arg1, const Function * arg2);
+    PreMult (const GeoTrf::Transform3D & arg1, const Function * arg2);
 
       virtual ~ PreMult ();
 
     virtual unsigned int dimensionality () const;
 
-    virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const GeoGenfun::
+    virtual GeoTrf::Transform3D operator         () (double argument) const;
+    virtual GeoTrf::Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:
@@ -164,7 +164,7 @@ namespace GeoXF
 
   private:
 
-    const Transform3D m_arg1;
+    const GeoTrf::Transform3D m_arg1;
     const Function *m_arg2;
 
   };
@@ -177,14 +177,14 @@ namespace GeoXF
   public:
 
 
-    PostMult (const Function * arg1, const Transform3D & arg2);
+    PostMult (const Function * arg1, const GeoTrf::Transform3D & arg2);
 
       virtual ~ PostMult ();
 
     virtual unsigned int dimensionality () const;
 
-    virtual Transform3D operator         () (double argument) const;
-    virtual Transform3D operator         () (const GeoGenfun::
+    virtual GeoTrf::Transform3D operator         () (double argument) const;
+    virtual GeoTrf::Transform3D operator         () (const GeoGenfun::
 						Argument & argument) const;
 
     // Every function must override this:
@@ -198,7 +198,7 @@ namespace GeoXF
   private:
 
     const Function *m_arg1;
-    const Transform3D m_arg2;
+    const GeoTrf::Transform3D m_arg2;
 
   };
 

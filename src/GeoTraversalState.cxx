@@ -5,10 +5,10 @@
 #include "GeoModelKernel/GeoTraversalState.h"
 
 GeoTraversalState::GeoTraversalState ()
-  : m_absTransform(Transform3D::Identity())
-  , m_defAbsTransform(Transform3D::Identity())
-  , m_transform(Transform3D::Identity())
-  , m_defTransform(Transform3D::Identity())
+  : m_absTransform(GeoTrf::Transform3D::Identity())
+  , m_defAbsTransform(GeoTrf::Transform3D::Identity())
+  , m_transform(GeoTrf::Transform3D::Identity())
+  , m_defTransform(GeoTrf::Transform3D::Identity())
 {
 }
 
@@ -16,7 +16,7 @@ GeoTraversalState::~GeoTraversalState()
 {
 }
 
-const Transform3D & GeoTraversalState::getTransform () const
+const GeoTrf::Transform3D & GeoTraversalState::getTransform () const
 {
   return m_transform;
 }
@@ -26,7 +26,7 @@ const std::string & GeoTraversalState::getName () const
   return m_name;
 }
 
-const Transform3D & GeoTraversalState::getDefTransform () const
+const GeoTrf::Transform3D & GeoTraversalState::getDefTransform () const
 {
   return m_defTransform;
 }
@@ -36,17 +36,17 @@ const std::string & GeoTraversalState::getAbsoluteName () const
   return m_absName;
 }
 
-const Transform3D & GeoTraversalState::getDefAbsoluteTransform () const
+const GeoTrf::Transform3D & GeoTraversalState::getDefAbsoluteTransform () const
 {
   return m_defAbsTransform;
 }
 
-const Transform3D & GeoTraversalState::getAbsoluteTransform () const
+const GeoTrf::Transform3D & GeoTraversalState::getAbsoluteTransform () const
 {
   return m_absTransform;
 }
 
-void GeoTraversalState::setTransform (const Transform3D &transform)
+void GeoTraversalState::setTransform (const GeoTrf::Transform3D &transform)
 {
   m_transform = transform;
   m_absTransform = m_absTransformList.top () * transform;
@@ -58,7 +58,7 @@ void GeoTraversalState::setName (const std::string &name)
   m_absName = m_absNameList.top () + "/" + name;
 }
 
-void GeoTraversalState::setDefTransform (const Transform3D &transform)
+void GeoTraversalState::setDefTransform (const GeoTrf::Transform3D &transform)
 {
   m_defTransform = transform;
   m_defAbsTransform = m_defAbsTransformList.top () * transform;
@@ -76,7 +76,7 @@ void GeoTraversalState::nextLevel (const GeoVPhysVol* pv)
   //     
 
   m_absTransform = m_defAbsTransform = m_transform = m_defTransform =
-    Transform3D::Identity();
+    GeoTrf::Transform3D::Identity();
 }
 
 void GeoTraversalState::previousLevel ()
@@ -87,7 +87,7 @@ void GeoTraversalState::previousLevel ()
   m_defAbsTransformList.pop ();
   m_absNameList.pop ();
   m_path.pop();
-  m_transform = m_defTransform = Transform3D::Identity();
+  m_transform = m_defTransform = GeoTrf::Transform3D::Identity();
 }
 
 const GeoNodePath * GeoTraversalState::getPath () const

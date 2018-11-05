@@ -21,10 +21,10 @@ class GeoAbsPositionInfo
   ~GeoAbsPositionInfo();
 
   //	Returns the default absolute transform.
-  const Transform3D * getAbsTransform () const;
+  const GeoTrf::Transform3D * getAbsTransform () const;
 
   //	Returns the default absolute transform.
-  const Transform3D * getDefAbsTransform () const;
+  const GeoTrf::Transform3D * getDefAbsTransform () const;
 
   
   //	Clears the absolute transform.
@@ -34,10 +34,10 @@ class GeoAbsPositionInfo
   void clearDefAbsTransform ();
 
   //	Sets the absolute transform.
-  void setAbsTransform (const Transform3D &  xform);
+  void setAbsTransform (const GeoTrf::Transform3D &  xform);
 
   //	Sets the absolute transform.
-  void setDefAbsTransform (const Transform3D &  xform);
+  void setDefAbsTransform (const GeoTrf::Transform3D &  xform);
 
  private:
   GeoAbsPositionInfo(const GeoAbsPositionInfo &right);
@@ -45,19 +45,19 @@ class GeoAbsPositionInfo
 
   //	The absolute transform from the world coord down to this
   //	positioned object.
-  Transform3D *m_absTransform;
+  GeoTrf::Transform3D *m_absTransform;
   
   //	The default absolute transform from the world coord down
   //	to this positioned object.
-  Transform3D *m_defAbsTransform;
+  GeoTrf::Transform3D *m_defAbsTransform;
 };
 
-inline const Transform3D * GeoAbsPositionInfo::getAbsTransform () const
+inline const GeoTrf::Transform3D * GeoAbsPositionInfo::getAbsTransform () const
 {
   return m_absTransform;
 }
 
-inline const Transform3D * GeoAbsPositionInfo::getDefAbsTransform () const
+inline const GeoTrf::Transform3D * GeoAbsPositionInfo::getDefAbsTransform () const
 {
   return m_defAbsTransform;
 }

@@ -28,33 +28,33 @@ class GeoTraversalState
 
   //	Gets the transformation of the current node with respect
   //	to its parent.
-  const Transform3D & getTransform () const;
+  const GeoTrf::Transform3D & getTransform () const;
   
   //	Gets the name of the current node.
   const std::string & getName () const;
   
   //	Gets the default transformation of the current node with
   //	respect to its parent.
-  const Transform3D & getDefTransform () const;
+  const GeoTrf::Transform3D & getDefTransform () const;
   
   //	Gets the absolute name of the current node.
   const std::string & getAbsoluteName () const;
   
   //	Gets the default absolute transformation to the current
   //	node.
-  const Transform3D & getDefAbsoluteTransform () const;
+  const GeoTrf::Transform3D & getDefAbsoluteTransform () const;
 
   //	Gets the absolute transformation to the current node.
-  const Transform3D & getAbsoluteTransform () const;
+  const GeoTrf::Transform3D & getAbsoluteTransform () const;
   
   //	Sets the transform for the current node.
-  void setTransform (const Transform3D &transform);
+  void setTransform (const GeoTrf::Transform3D &transform);
   
   //	Sets the name for the current node.
   void setName (const std::string &name);
   
   //	Sets the default absolute transform for the current node.
-  void setDefTransform (const Transform3D &transform);
+  void setDefTransform (const GeoTrf::Transform3D &transform);
   
   //	Goes to the next level.  Pushes the last absolute
   //	transform onto the stack so that it can be retreived
@@ -81,29 +81,29 @@ class GeoTraversalState
 
   //	A list of tranformations for all nodes visited at all
   //	previous levels of traversal.
-  std::stack<Transform3D> m_absTransformList;
+  std::stack<GeoTrf::Transform3D> m_absTransformList;
   
   //	A list of default tranformations for all nodes visited
   //	at all previous levels of traversal.
-  std::stack<Transform3D> m_defAbsTransformList;
+  std::stack<GeoTrf::Transform3D> m_defAbsTransformList;
   
   //	List of volume names.
   std::stack<std::string> m_absNameList;
   
   //	The absolute transform for the present volume.
-  Transform3D m_absTransform;
+  GeoTrf::Transform3D m_absTransform;
   
   //	The default absolute transform.
-  Transform3D m_defAbsTransform;
+  GeoTrf::Transform3D m_defAbsTransform;
   
   //	The absolute name.
   std::string m_absName;
   
   //	The transform from parent to current.
-  Transform3D m_transform;
+  GeoTrf::Transform3D m_transform;
   
   //	The default transform from parent to current.
-  Transform3D m_defTransform;
+  GeoTrf::Transform3D m_defTransform;
   
   //	The relative name.
   std::string m_name;

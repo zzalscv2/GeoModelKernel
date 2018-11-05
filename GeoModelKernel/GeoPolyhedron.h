@@ -195,7 +195,7 @@ private:
 
 protected:
   int m_nvert, m_nface;
-  Vector3D *m_pV;
+  GeoTrf::Vector3D *m_pV;
   GeoFacet *m_pF;
 
   // Allocate memory for GeoPolyhedron
@@ -205,7 +205,7 @@ protected:
   int FindNeighbour (int iFace, int iNode, int iOrder) const;
 
   // Find normal at node
-  Vector3D FindNodeNormal (int iFace, int iNode) const;
+  GeoTrf::Vector3D FindNodeNormal (int iFace, int iNode) const;
 
   // Create GeoPolyhedron for prism with quadrilateral base
   void CreatePrism ();
@@ -233,7 +233,7 @@ protected:
 public:
   // Constructor
     GeoPolyhedron (int Nvert = 0, int Nface = 0):m_nvert (Nvert), m_nface (Nface),
-    m_pV (Nvert ? new Vector3D[Nvert + 1] : 0),
+    m_pV (Nvert ? new GeoTrf::Vector3D[Nvert + 1] : 0),
     m_pF (Nface ? new GeoFacet[Nface + 1] : 0)
   {
   }
@@ -264,21 +264,21 @@ public:
   }
 
   // Transform the polyhedron
-  GeoPolyhedron & Transform (const RotationMatrix3D & rot,
-			                       const Vector3D & trans);
+  GeoPolyhedron & Transform (const GeoTrf::RotationMatrix3D & rot,
+			     const GeoTrf::Vector3D & trans);
 
   // Get next vertex index of the quadrilateral
   bool GetNextVertexIndex (int &index, int &edgeFlag) const;
 
   // Get vertex by index 
-  Vector3D GetVertex (int index) const;
+  GeoTrf::Vector3D GetVertex (int index) const;
 
   // Get next vertex + edge visibility of the quadrilateral
-  bool GetNextVertex (Vector3D & vertex, int &edgeFlag) const;
+  bool GetNextVertex (GeoTrf::Vector3D & vertex, int &edgeFlag) const;
 
   // Get next vertex + edge visibility + normal of the quadrilateral
-  bool GetNextVertex (Vector3D & vertex, int &edgeFlag,
-		      Vector3D & normal) const;
+  bool GetNextVertex (GeoTrf::Vector3D & vertex, int &edgeFlag,
+		      GeoTrf::Vector3D & normal) const;
 
   // Get indeces of the next edge with indeces of the faces
   bool GetNextEdgeIndeces (int &i1, int &i2, int &edgeFlag,
@@ -288,10 +288,10 @@ public:
   bool GetNextEdgeIndeces (int &i1, int &i2, int &edgeFlag) const;
 
   // Get next edge
-  bool GetNextEdge (Vector3D & p1, Vector3D & p2, int &edgeFlag) const;
+  bool GetNextEdge (GeoTrf::Vector3D & p1, GeoTrf::Vector3D & p2, int &edgeFlag) const;
 
   // Get next edge
-  bool GetNextEdge (Vector3D & p1, Vector3D & p2, int &edgeFlag,
+  bool GetNextEdge (GeoTrf::Vector3D & p1, GeoTrf::Vector3D & p2, int &edgeFlag,
 		    int &iface1, int &iface2) const;
 
   // Get face by index
@@ -299,24 +299,24 @@ public:
 		 int *edgeFlags = 0, int *iFaces = 0) const;
 
   // Get face by index
-  void GetFacet (int iFace, int &n, Vector3D * nodes,
-		 int *edgeFlags = 0, Vector3D * normals = 0) const;
+  void GetFacet (int iFace, int &n, GeoTrf::Vector3D * nodes,
+		 int *edgeFlags = 0, GeoTrf::Vector3D * normals = 0) const;
 
   // Get next face with normals at the nodes
-  bool GetNextFacet (int &n, Vector3D * nodes,
-		     int *edgeFlags = 0, Vector3D * normals = 0) const;
+  bool GetNextFacet (int &n, GeoTrf::Vector3D * nodes,
+		     int *edgeFlags = 0, GeoTrf::Vector3D * normals = 0) const;
 
   // Get normal of the face given by index
-  Vector3D GetNormal (int iFace) const;
+  GeoTrf::Vector3D GetNormal (int iFace) const;
 
   // Get unit normal of the face given by index
-  Vector3D GetUnitNormal (int iFace) const;
+  GeoTrf::Vector3D GetUnitNormal (int iFace) const;
 
   // Get normal of the next face
-  bool GetNextNormal (Vector3D & normal) const;
+  bool GetNextNormal (GeoTrf::Vector3D & normal) const;
 
   // Get normal of unit length of the next face 
-  bool GetNextUnitNormal (Vector3D & normal) const;
+  bool GetNextUnitNormal (GeoTrf::Vector3D & normal) const;
 
   // Boolean operations 
   GeoPolyhedron add (const GeoPolyhedron & p) const;

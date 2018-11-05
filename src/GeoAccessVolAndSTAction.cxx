@@ -11,8 +11,8 @@
 GeoAccessVolAndSTAction::GeoAccessVolAndSTAction(unsigned int index)
   : m_volume(0)
   , m_serialTransformer(0)
-  , m_transform(Transform3D::Identity())
-  , m_defTransform(Transform3D::Identity())
+  , m_transform(GeoTrf::Transform3D::Identity())
+  , m_defTransform(GeoTrf::Transform3D::Identity())
   , m_index(index)
   , m_counter(0)
   , m_nameTag(0)
@@ -112,12 +112,12 @@ PVConstLink GeoAccessVolAndSTAction::getVolume() const
   return m_volume;
 }
 
-const Transform3D & GeoAccessVolAndSTAction::getTransform() const
+const GeoTrf::Transform3D & GeoAccessVolAndSTAction::getTransform() const
 {
   return m_transform;
 }
 
-const Transform3D & GeoAccessVolAndSTAction::getDefTransform() const
+const GeoTrf::Transform3D & GeoAccessVolAndSTAction::getDefTransform() const
 {
   return m_defTransform;
 }
