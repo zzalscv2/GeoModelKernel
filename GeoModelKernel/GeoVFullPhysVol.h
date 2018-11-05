@@ -20,7 +20,7 @@ class GeoVFullPhysVol : public GeoVPhysVol
   GeoVFullPhysVol & operator=(const GeoVFullPhysVol &right) = delete;
 
   /// Returns the absolute transform of the volume.
-  const Transform3D& getAbsoluteTransform(GeoVAlignmentStore* store=nullptr) const;
+  const GeoTrf::Transform3D& getAbsoluteTransform(GeoVAlignmentStore* store=nullptr) const;
 
   /// Clears the position information.  This can be used if
   /// the cache is determined to be invalid.  The usual client
@@ -29,7 +29,7 @@ class GeoVFullPhysVol : public GeoVPhysVol
   void clearPositionInfo() const;
 
   /// Returns the default absolute transform of the volume.
-  const Transform3D& getDefAbsoluteTransform(GeoVAlignmentStore* store=nullptr) const;
+  const GeoTrf::Transform3D& getDefAbsoluteTransform(GeoVAlignmentStore* store=nullptr) const;
 
   /// Returns the absolute name of this node.
   const std::string& getAbsoluteName();

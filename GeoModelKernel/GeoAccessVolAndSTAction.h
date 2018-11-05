@@ -32,8 +32,8 @@ class GeoAccessVolAndSTAction final : public GeoNodeAction
   virtual void handleFullPhysVol(const GeoFullPhysVol* vol) override;
 
   PVConstLink getVolume() const;
-  const Transform3D & getTransform() const;
-  const Transform3D & getDefTransform() const;
+  const GeoTrf::Transform3D & getTransform() const;
+  const GeoTrf::Transform3D & getDefTransform() const;
   const std::string & getName() const;
 
   virtual void handleNameTag(const GeoNameTag *nameTag) override final;
@@ -57,8 +57,8 @@ class GeoAccessVolAndSTAction final : public GeoNodeAction
   const GeoSerialTransformer* m_serialTransformer;
  
   /// The transformation and default transformation to the ith volume.
-  Transform3D m_transform;
-  Transform3D m_defTransform;
+  GeoTrf::Transform3D m_transform;
+  GeoTrf::Transform3D m_defTransform;
 
   unsigned int m_index;
   unsigned int m_counter;

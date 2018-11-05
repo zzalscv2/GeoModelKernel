@@ -40,7 +40,7 @@ class GeoSerialTransformer : public GeoGraphNode
   }
 
   // Returns the transformation to the ith copy:
-  Transform3D getTransform (int i) const
+  GeoTrf::Transform3D getTransform (int i) const
   {
     return (*m_function) (i);
   }

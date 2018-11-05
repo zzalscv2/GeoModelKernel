@@ -25,7 +25,7 @@ GeoPara::~GeoPara()
   double GeoPara::volume () const
 {
   //## begin GeoPara::volume%3CD2A6DB00FC.body preserve=yes
-  Vector3D
+  GeoTrf::Vector3D
     v0 (1, 0, 0),
     v1 (sin (m_alpha), cos (m_alpha), 0),
     v2 (sin (m_theta) * cos (m_phi), sin (m_theta) * sin (m_phi), cos (m_theta));

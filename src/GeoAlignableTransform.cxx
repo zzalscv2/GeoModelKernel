@@ -8,7 +8,7 @@
 #include "GeoSelClearAbsPosAction.h"
 #include <set>
 
-GeoAlignableTransform::GeoAlignableTransform (const Transform3D& transform)
+GeoAlignableTransform::GeoAlignableTransform (const GeoTrf::Transform3D& transform)
   : GeoTransform(transform)
   , m_delta (nullptr)
 {
@@ -19,13 +19,13 @@ GeoAlignableTransform::~GeoAlignableTransform()
   delete m_delta;
 }
 
-Transform3D GeoAlignableTransform::getTransform(const GeoVAlignmentStore* store) const
+GeoTrf::Transform3D GeoAlignableTransform::getTransform(const GeoVAlignmentStore* store) const
 {
-  const Transform3D* delta = (store==nullptr ? m_delta : store->getDelta(this));
-  return GeoTransform::getTransform(nullptr) * (delta==nullptr ? Transform3D(Transform3D::Identity()) : *delta);
+  const GeoTrf::Transform3D* delta = (store==nullptr ? m_delta : store->getDelta(this));
+  return GeoTransform::getTransform(nullptr) * (delta==nullptr ? GeoTrf::Transform3D(GeoTrf::Transform3D::Identity()) : *delta);
 }
 
-void GeoAlignableTransform::setDelta (const Transform3D& delta, GeoVAlignmentStore* store)
+void GeoAlignableTransform::setDelta (const GeoTrf::Transform3D& delta, GeoVAlignmentStore* store)
 {
   if(store==nullptr) {
     if(m_delta && (m_delta->isApprox(delta))) return;
@@ -34,7 +34,7 @@ void GeoAlignableTransform::setDelta (const Transform3D& delta, GeoVAlignmentSto
       (*m_delta) = delta;
     }
     else {
-      m_delta = new Transform3D(delta);
+      m_delta = new GeoTrf::Transform3D(delta);
     }
 
     std::set<GeoGraphNode*> uniqueParents;

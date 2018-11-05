@@ -21,7 +21,7 @@
 
 
 #define INITIAL_SIZE 200
-#define CRAZY_POINT  Vector3D(-10.e+6, -10.e+6, -10.e+6)
+#define CRAZY_POINT  GeoTrf::Vector3D(-10.e+6, -10.e+6, -10.e+6)
 #define GRANULARITY  (10.e+5)
 
 #define SWAP(A,B) w = A; A = B; B = w
@@ -46,12 +46,12 @@
 // ---------------------------------------------------- Extended node ---
 class ExtNode {
  public:
-  Vector3D v;
+  GeoTrf::Vector3D v;
   int        s;
 
  public: 
   ExtNode():s(0) {} //G.Barrand
-  ExtNode(Vector3D vertex, int status=0) : v(vertex), s(status) {}
+  ExtNode(GeoTrf::Vector3D vertex, int status=0) : v(vertex), s(status) {}
   ~ExtNode() {}
 
   ExtNode(const ExtNode & node) : v(node.v), s(node.s) {}
@@ -105,7 +105,7 @@ class ExtEdge {
 class ExtFace {
  public:
   int        iedges[4];        // indices of original edges
-  Plane3D plane;            // face plane
+  GeoTrf::Plane3D plane;            // face plane
   double     rmin[3], rmax[3]; // bounding box
   int        iold;             // head of the list of the original edges
   int        inew;             // head of the list of the new edges
@@ -294,7 +294,7 @@ inline void ExtFace::invert()
   }
   if (inew > 0) inew = iEprev;
 
-  plane = Plane3D(-plane.a(),-plane.b(),-plane.c(), -plane.d());
+  plane = GeoTrf::Plane3D(-plane.a(),-plane.b(),-plane.c(), -plane.d());
 }
 
 void BooleanProcessor::takePolyhedron(const GeoPolyhedron & p,
@@ -323,10 +323,10 @@ void BooleanProcessor::takePolyhedron(const GeoPolyhedron & p,
   //    nodes.push_back(ExtNode(p.GetVertex(i)));
   //  }
 
-  Vector3D ppp;	
+  GeoTrf::Vector3D ppp;	
   for (i=1; i <= p.GetNoVertices(); i++) {  
     ppp = p.GetVertex(i);
-    ppp+= Vector3D(dx,dy,dz);
+    ppp+= GeoTrf::Vector3D(dx,dy,dz);
     nodes.push_back(ExtNode(ppp));
   }
 
@@ -374,13 +374,13 @@ void BooleanProcessor::takePolyhedron(const GeoPolyhedron & p,
 
     //   S E T   F A C E   P L A N E
 
-    Vector3D n = (nodes[iNodes[2]].v-nodes[iNodes[0]].v).cross
+    GeoTrf::Vector3D n = (nodes[iNodes[2]].v-nodes[iNodes[0]].v).cross
                     (nodes[iNodes[3]].v-nodes[iNodes[1]].v);
-    Vector3D  point(0,0,0);
+    GeoTrf::Vector3D  point(0,0,0);
     
     for (i=0; i<nnode; i++) { point += nodes[iNodes[i]].v; }
     point *= (1./nnode);
-    faces.back().plane = Plane3D(n.normalized(), point);
+    faces.back().plane = GeoTrf::Plane3D(n.normalized(), point);
 
     //   S E T   R E F E R E N C E   T O   T H E   N E X T   F A C E
 
@@ -465,14 +465,14 @@ void BooleanProcessor::selectOutsideFaces(int & ifaces, int & iout)
  ***********************************************************************/
 {
   int i, outflag, iface = ifaces, *prev;
-  Vector3D mmbox[8] = {  Vector3D(m_rmin[0],m_rmin[1],m_rmin[2]),
-			  Vector3D(m_rmax[0],m_rmin[1],m_rmin[2]),
-			  Vector3D(m_rmin[0],m_rmax[1],m_rmin[2]),
-			  Vector3D(m_rmax[0],m_rmax[1],m_rmin[2]),
-			  Vector3D(m_rmin[0],m_rmin[1],m_rmax[2]),
-			  Vector3D(m_rmax[0],m_rmin[1],m_rmax[2]),
-			  Vector3D(m_rmin[0],m_rmax[1],m_rmax[2]),
-			  Vector3D(m_rmax[0],m_rmax[1],m_rmax[2]) };
+  GeoTrf::Vector3D mmbox[8] = {  GeoTrf::Vector3D(m_rmin[0],m_rmin[1],m_rmin[2]),
+			  GeoTrf::Vector3D(m_rmax[0],m_rmin[1],m_rmin[2]),
+			  GeoTrf::Vector3D(m_rmin[0],m_rmax[1],m_rmin[2]),
+			  GeoTrf::Vector3D(m_rmax[0],m_rmax[1],m_rmin[2]),
+			  GeoTrf::Vector3D(m_rmin[0],m_rmin[1],m_rmax[2]),
+			  GeoTrf::Vector3D(m_rmax[0],m_rmin[1],m_rmax[2]),
+			  GeoTrf::Vector3D(m_rmin[0],m_rmax[1],m_rmax[2]),
+			  GeoTrf::Vector3D(m_rmax[0],m_rmax[1],m_rmax[2]) };
   prev = &ifaces;
   while (iface > 0) {
 
@@ -491,7 +491,7 @@ void BooleanProcessor::selectOutsideFaces(int & ifaces, int & iout)
       double d;
       for (i=0; i<8; i++) { 
 
-	const Vector3D & nm = faces[iface].plane.normal();
+	const GeoTrf::Vector3D & nm = faces[iface].plane.normal();
 	double          dz = fabs(faces[iface].plane.d());
         d                  = mmbox[i].dot(nm)-dz;
 	//	d = faces[iface].plane.distance(mmbox[i]);
@@ -525,7 +525,7 @@ int BooleanProcessor::testFaceVsPlane(ExtEdge & edge)
  ***********************************************************************/
 {
   int        iface = edge.iface1;
-  Plane3D  plane = faces[edge.iface2].plane;
+  GeoTrf::Plane3D  plane = faces[edge.iface2].plane;
   int        i, nnode, npos = 0, nneg = 0, nzer = 0;
   double     dd[5];
 
@@ -535,7 +535,7 @@ int BooleanProcessor::testFaceVsPlane(ExtEdge & edge)
   for (i=0; i<nnode; i++) {
 
 
-    const Vector3D & nm = plane.normal();
+    const GeoTrf::Vector3D & nm = plane.normal();
     double          dz = fabs(plane.d());
     dd[i]              = nodes[edges[faces[iface].iedges[i]].i1].v.dot(nm)-dz;
     //    dd[i] = plane.distance(nodes[edges[faces[iface].iedges[i]].i1].v);
@@ -600,11 +600,11 @@ int BooleanProcessor::testFaceVsPlane(ExtEdge & edge)
 	i2 = edges[iedge].i2;
 
 
-	const Vector3D & nm1 = plane.normal();
+	const GeoTrf::Vector3D & nm1 = plane.normal();
 	double          dz1 = fabs(plane.d());
 	d1              = nodes[i1].v.dot(nm1)-dz1;
 
-	const Vector3D & nm2 = plane.normal();
+	const GeoTrf::Vector3D & nm2 = plane.normal();
 	double          dz2 = fabs(plane.d());
 	d2              = nodes[i2].v.dot(nm2)-dz2;
 
@@ -1621,7 +1621,7 @@ void BooleanProcessor::triangulateFace(int iface)
   //   F I N D   M A X   C O M P O N E N T   O F   T H E   N O R M A L
   //   S E T  IX, IY, IZ
 
-  Vector3D normal = faces[iface].plane.normal();
+  GeoTrf::Vector3D normal = faces[iface].plane.normal();
   int ix, iy, iz = 0;
   if (ffabs(normal[1]) > ffabs(normal[iz])) iz = 1;
   if (ffabs(normal[2]) > ffabs(normal[iz])) iz = 2;

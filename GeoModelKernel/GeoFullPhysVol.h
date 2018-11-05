@@ -42,10 +42,10 @@ class GeoFullPhysVol final : public GeoVFullPhysVol
   virtual PVConstLink  getChildVol(unsigned int index) const override;
 
   /// Returns the transform to the ith volume.
-  virtual Transform3D getXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const override;
+  virtual GeoTrf::Transform3D getXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const override;
   
   /// Returns the default transform to the ith volume.
-  virtual Transform3D getDefXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const override;
+  virtual GeoTrf::Transform3D getDefXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const override;
 
   /// Executes a GeoNodeAction.
   virtual void exec(GeoNodeAction *action) const override;
@@ -65,8 +65,8 @@ class GeoFullPhysVol final : public GeoVFullPhysVol
   /// Use it only in Simulation jobs and
   /// don't call it until geometry has been completely translated to G4
   void clear(); // drop subtree
-  virtual Transform3D getX    (const GeoVAlignmentStore* store=nullptr) const override;
-  virtual Transform3D getDefX (const GeoVAlignmentStore* store=nullptr) const override;
+  virtual GeoTrf::Transform3D getX    (const GeoVAlignmentStore* store=nullptr) const override;
+  virtual GeoTrf::Transform3D getDefX (const GeoVAlignmentStore* store=nullptr) const override;
   virtual unsigned int getNChildNodes() const override;
   virtual const GeoGraphNode * const *getChildNode (unsigned int i) const override;
   virtual const GeoGraphNode * const *findChildNode(const GeoGraphNode *n) const override;

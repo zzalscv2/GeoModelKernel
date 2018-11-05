@@ -55,10 +55,10 @@ class GeoVPhysVol : public GeoGraphNode
   virtual PVConstLink  getChildVol(unsigned int index) const = 0;
 
   /// Returns the transform to the ith volume.
-  virtual Transform3D getXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const = 0;
+  virtual GeoTrf::Transform3D getXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const = 0;
 
   /// Returns the default transform to the ith volume.
-  virtual Transform3D getDefXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const = 0;
+  virtual GeoTrf::Transform3D getDefXToChildVol(unsigned int index, const GeoVAlignmentStore* store=nullptr) const = 0;
 
   /// Returns the name of the child.
   virtual std::string getNameOfChildVol(unsigned int i) const = 0;
@@ -80,8 +80,8 @@ class GeoVPhysVol : public GeoGraphNode
   /// Returns the number of child physical volumes and Serial Transformers.
   virtual unsigned int getNChildVolAndST() const = 0;
 
-  virtual Transform3D getX    (const GeoVAlignmentStore* store=nullptr) const = 0;
-  virtual Transform3D getDefX (const GeoVAlignmentStore* store=nullptr) const = 0;
+  virtual GeoTrf::Transform3D getX    (const GeoVAlignmentStore* store=nullptr) const = 0;
+  virtual GeoTrf::Transform3D getDefX (const GeoVAlignmentStore* store=nullptr) const = 0;
   virtual unsigned int getNChildNodes() const=0;
   virtual const GeoGraphNode * const *getChildNode (unsigned int i) const=0;
   virtual const GeoGraphNode * const *findChildNode(const GeoGraphNode *n) const=0;

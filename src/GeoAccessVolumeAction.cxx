@@ -9,8 +9,8 @@
 #include <string>
 
 GeoAccessVolumeAction::GeoAccessVolumeAction(unsigned int Index, const GeoVAlignmentStore* store)
-  : m_transform(Transform3D::Identity())
-  , m_defTransform(Transform3D::Identity())
+  : m_transform(GeoTrf::Transform3D::Identity())
+  , m_defTransform(GeoTrf::Transform3D::Identity())
   , m_index(Index)
   , m_counter(0)
   , m_nameTag(nullptr)
@@ -119,12 +119,12 @@ PVConstLink GeoAccessVolumeAction::getVolume () const
   return m_volume;
 }
 
-const Transform3D & GeoAccessVolumeAction::getTransform () const
+const GeoTrf::Transform3D & GeoAccessVolumeAction::getTransform () const
 {
   return m_transform;
 }
 
-const Transform3D & GeoAccessVolumeAction::getDefTransform () const
+const GeoTrf::Transform3D & GeoAccessVolumeAction::getDefTransform () const
 {
   return m_defTransform;
 }

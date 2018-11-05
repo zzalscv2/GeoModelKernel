@@ -8,7 +8,7 @@
 const std::string GeoShapeShift::s_classType = "Shift";
 const ShapeType GeoShapeShift::s_classTypeID = 0x03;
 
-GeoShapeShift::GeoShapeShift (const GeoShape* A, const Transform3D &X)
+GeoShapeShift::GeoShapeShift (const GeoShape* A, const GeoTrf::Transform3D &X)
   : m_op (A)
   , m_shift (X)
 {
@@ -40,7 +40,7 @@ const GeoShape* GeoShapeShift::getOp () const
   return m_op;
 }
 
-const Transform3D & GeoShapeShift::getX () const
+const GeoTrf::Transform3D & GeoShapeShift::getX () const
 {
   return m_shift;
 }

@@ -59,7 +59,7 @@ class GeoCutVolAction : public GeoVolumeAction
   // Shape: the shape to be cut
   // Transformation: Shape transformation with respect to the mother Physical Volume
   GeoCutVolAction(const GeoShape& Shape,
-		  const Transform3D& Transform);
+		  const GeoTrf::Transform3D& Transform);
 
   ~GeoCutVolAction();
 
@@ -72,7 +72,7 @@ class GeoCutVolAction : public GeoVolumeAction
   GeoPhysVol*               m_physVol;
 
   const GeoShape&           m_shape;
-  Transform3D      m_transform;
+  GeoTrf::Transform3D      m_transform;
 
   std::stack<GeoPhysVol*>*  m_copyStack;
 };

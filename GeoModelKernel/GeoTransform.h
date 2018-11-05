@@ -8,7 +8,7 @@
 /**
  * @class GeoTransform
  *
- * @brief A basic geometrical (Euclidean) transform.  Can return a Transform3D.
+ * @brief A basic geometrical (Euclidean) transform.  Can return a GeoTrf::Transform3D.
  * Reference counted.  There is no (mis)alignment present in this class.  For a transform
  * that can be  (mis)aligned, see GeoAlignableTransform
  * 
@@ -22,16 +22,16 @@ class GeoVAlignmentStore;
 class GeoTransform : public GeoGraphNode
 {
  public:
-  GeoTransform(const Transform3D& transform);
+  GeoTransform(const GeoTrf::Transform3D& transform);
 
   GeoTransform(const GeoTransform &right) = delete;
   GeoTransform & operator=(const GeoTransform &right) = delete;
 
   /// Gets the total transformation.
-  virtual Transform3D getTransform(const GeoVAlignmentStore* store=nullptr) const;
+  virtual GeoTrf::Transform3D getTransform(const GeoVAlignmentStore* store=nullptr) const;
 
   /// Gets the default transformation (no alignment correction)
-  Transform3D getDefTransform(const GeoVAlignmentStore* store=nullptr) const;
+  GeoTrf::Transform3D getDefTransform(const GeoVAlignmentStore* store=nullptr) const;
 
   ///	Executes a GeoNodeAction.
   virtual void exec(GeoNodeAction *action) const override final;
@@ -41,7 +41,7 @@ class GeoTransform : public GeoGraphNode
 
  private:
   // The Euclidean (Rigid Body) transform.
-  Transform3D m_transform;
+  GeoTrf::Transform3D m_transform;
 };
 
 #endif
