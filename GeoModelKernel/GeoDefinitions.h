@@ -130,6 +130,19 @@ namespace GeoTrf {
     virtual ~RotateZ3D() {}
   };
 
+  class GeoRotation : public RotationMatrix3D {
+  public:
+    GeoRotation(double phi, double theta, double psi);
+    virtual ~GeoRotation() {}
+  };
+
+  class GeoTransformRT : public Transform3D {
+  public:
+    GeoTransformRT(const GeoRotation& rot, const Vector3D& trans)
+      : Transform3D(Translation3D(trans)*Transform3D(AngleAxis3D(rot)))
+      {}
+    virtual ~GeoTransformRT() {}
+  };
 }
 
 #endif // GEOMODELKERNEL_GEODEFINITIONS_H
